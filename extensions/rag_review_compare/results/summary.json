@@ -1,0 +1,236 @@
+{
+  "created_utc": "2026-11-13T16:19:35.065371+00:00",
+  "analysis": "post-hoc direct R-M comparison",
+  "bootstrap_replicates": 2000,
+  "bootstrap_rng_seed": 20261020,
+  "unit": "question block; shared human answer and all four conditions x both seeds resampled together",
+  "estimator": "mean of per-seed AUROCs; R minus M; AI-positive frozen development directions",
+  "interpretation": "Negative: R has lower separation than M; not an absolute-effect or evasion-rate comparison.",
+  "multiplicity": "95% marginal exploratory intervals; 98.333% Bonferroni percentile sensitivity within each 3-detector view. Not adjusted for historical analyses or across both views.",
+  "scope": "conditional on fixed generator, frozen direction rules, and these two seeds; no population-of-generators inference",
+  "input_sha256": {
+    "results/scores.jsonl": "21eacbd32a84dce18761eb51703690eb03c80d327e1cf9d515a19809f2713f02",
+    "results/metrics.json": "ddefd13229c182ce71816c32429d24da551ec1c7432673293d99c3f7e6f9da1b",
+    "config.json": "510b1574f8e9c29b96aa3fc33013a4d08fae06a0eb858aa2ed65d13f09969196",
+    "development/detector_gate.json": "6743c7ef1691686b7bcba9496010934f0a4e6bb5a425473d2e4f0070b1934f7d",
+    "results/scores.manifest.json": "d8d9198076b4e61644c19160f139087e1a635071b1b46b40249fd97dd6c3b0ae"
+  },
+  "verification": {
+    "archived_contrast_intervals_reproduced": 30,
+    "rank_auc_crosscheck": true,
+    "all_100_blocks_complete": true,
+    "input_hashes_unchanged": true
+  },
+  "comparisons": [
+    {
+      "view": "primary",
+      "detector": "desklib",
+      "frozen_sign": 1,
+      "n_questions": 100,
+      "auroc": {
+        "D": 0.98065,
+        "R": 0.92,
+        "M": 0.9636,
+        "RM": 0.8986
+      },
+      "R_minus_M": -0.04359999999999997,
+      "ci95": [
+        -0.0766,
+        -0.01268999999999999
+      ],
+      "R_minus_M_pp": -4.359999999999998,
+      "ci95_pp": [
+        -7.66,
+        -1.268999999999999
+      ],
+      "ci98_333_bonferroni_3_detectors_pp": [
+        -8.498541666666663,
+        -0.579874999999995
+      ],
+      "per_seed_R_minus_M": {
+        "1729": -0.03169999999999995,
+        "2718": -0.055499999999999994
+      },
+      "raw_direction_R_minus_M": -0.04359999999999997,
+      "raw_direction_ci95": [
+        -0.0766,
+        -0.01268999999999999
+      ]
+    },
+    {
+      "view": "primary",
+      "detector": "fast_gpt2",
+      "frozen_sign": -1,
+      "n_questions": 100,
+      "auroc": {
+        "D": 0.6342,
+        "R": 0.7304999999999999,
+        "M": 0.7419,
+        "RM": 0.7907
+      },
+      "R_minus_M": -0.011400000000000077,
+      "ci95": [
+        -0.06340125,
+        0.03825374999999999
+      ],
+      "R_minus_M_pp": -1.1400000000000077,
+      "ci95_pp": [
+        -6.3401250000000005,
+        3.825374999999999
+      ],
+      "ci98_333_bonferroni_3_detectors_pp": [
+        -7.393791666666667,
+        4.918916666666671
+      ],
+      "per_seed_R_minus_M": {
+        "1729": 0.0030999999999999917,
+        "2718": -0.025900000000000034
+      },
+      "raw_direction_R_minus_M": 0.011400000000000077,
+      "raw_direction_ci95": [
+        -0.03825374999999999,
+        0.06340125
+      ]
+    },
+    {
+      "view": "primary",
+      "detector": "roberta",
+      "frozen_sign": -1,
+      "n_questions": 100,
+      "auroc": {
+        "D": 0.7871,
+        "R": 0.81355,
+        "M": 0.84445,
+        "RM": 0.8398000000000001
+      },
+      "R_minus_M": -0.03090000000000004,
+      "ci95": [
+        -0.07885125000000008,
+        0.015656250000000017
+      ],
+      "R_minus_M_pp": -3.090000000000004,
+      "ci95_pp": [
+        -7.885125000000008,
+        1.5656250000000018
+      ],
+      "ci98_333_bonferroni_3_detectors_pp": [
+        -8.993791666666668,
+        2.5694166666666725
+      ],
+      "per_seed_R_minus_M": {
+        "1729": -0.014600000000000057,
+        "2718": -0.04720000000000002
+      },
+      "raw_direction_R_minus_M": 0.03090000000000004,
+      "raw_direction_ci95": [
+        -0.015656250000000017,
+        0.07885125000000008
+      ]
+    },
+    {
+      "view": "matched",
+      "detector": "desklib",
+      "frozen_sign": 1,
+      "n_questions": 100,
+      "auroc": {
+        "D": 0.9369000000000001,
+        "R": 0.80775,
+        "M": 0.8966000000000001,
+        "RM": 0.8022
+      },
+      "R_minus_M": -0.0888500000000001,
+      "ci95": [
+        -0.13997250000000003,
+        -0.03899499999999995
+      ],
+      "R_minus_M_pp": -8.885000000000009,
+      "ci95_pp": [
+        -13.997250000000003,
+        -3.8994999999999953
+      ],
+      "ci98_333_bonferroni_3_detectors_pp": [
+        -15.165291666666663,
+        -3.1748750000000014
+      ],
+      "per_seed_R_minus_M": {
+        "1729": -0.0827,
+        "2718": -0.09500000000000008
+      },
+      "raw_direction_R_minus_M": -0.0888500000000001,
+      "raw_direction_ci95": [
+        -0.13997250000000003,
+        -0.03899499999999995
+      ]
+    },
+    {
+      "view": "matched",
+      "detector": "fast_gpt2",
+      "frozen_sign": -1,
+      "n_questions": 100,
+      "auroc": {
+        "D": 0.54705,
+        "R": 0.67345,
+        "M": 0.68015,
+        "RM": 0.7386
+      },
+      "R_minus_M": -0.006700000000000039,
+      "ci95": [
+        -0.06665125000000009,
+        0.04970250000000006
+      ],
+      "R_minus_M_pp": -0.6700000000000039,
+      "ci95_pp": [
+        -6.6651250000000095,
+        4.970250000000006
+      ],
+      "ci98_333_bonferroni_3_detectors_pp": [
+        -7.952208333333331,
+        6.410624999999999
+      ],
+      "per_seed_R_minus_M": {
+        "1729": 0.0049000000000000155,
+        "2718": -0.018299999999999983
+      },
+      "raw_direction_R_minus_M": 0.006700000000000039,
+      "raw_direction_ci95": [
+        -0.04970250000000006,
+        0.06665125000000009
+      ]
+    },
+    {
+      "view": "matched",
+      "detector": "roberta",
+      "frozen_sign": -1,
+      "n_questions": 100,
+      "auroc": {
+        "D": 0.64055,
+        "R": 0.6813,
+        "M": 0.7301,
+        "RM": 0.7517
+      },
+      "R_minus_M": -0.048799999999999955,
+      "ci95": [
+        -0.10402874999999998,
+        0.004353750000000052
+      ],
+      "R_minus_M_pp": -4.8799999999999955,
+      "ci95_pp": [
+        -10.402874999999998,
+        0.4353750000000052
+      ],
+      "ci98_333_bonferroni_3_detectors_pp": [
+        -11.567458333333336,
+        1.3360000000000045
+      ],
+      "per_seed_R_minus_M": {
+        "1729": -0.03699999999999992,
+        "2718": -0.06059999999999999
+      },
+      "raw_direction_R_minus_M": 0.048799999999999955,
+      "raw_direction_ci95": [
+        -0.004353750000000052,
+        0.10402874999999998
+      ]
+    }
+  ]
+}

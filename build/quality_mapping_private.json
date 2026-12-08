@@ -1,0 +1,1122 @@
+[
+  {
+    "review_id": "Q01-A",
+    "sample_id": "3397865411559231398:M:1729",
+    "task_id": "3397865411559231398",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q01-B",
+    "sample_id": "3397865411559231398:D:1729",
+    "task_id": "3397865411559231398",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q01-C",
+    "sample_id": "3397865411559231398:R:1729",
+    "task_id": "3397865411559231398",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q01-D",
+    "sample_id": "3397865411559231398:RM:1729",
+    "task_id": "3397865411559231398",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q02-A",
+    "sample_id": "-1471715328138600909:D:2718",
+    "task_id": "-1471715328138600909",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q02-B",
+    "sample_id": "-1471715328138600909:R:2718",
+    "task_id": "-1471715328138600909",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q02-C",
+    "sample_id": "-1471715328138600909:RM:2718",
+    "task_id": "-1471715328138600909",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q02-D",
+    "sample_id": "-1471715328138600909:M:2718",
+    "task_id": "-1471715328138600909",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q03-A",
+    "sample_id": "4249908079104820528:D:1729",
+    "task_id": "4249908079104820528",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q03-B",
+    "sample_id": "4249908079104820528:RM:1729",
+    "task_id": "4249908079104820528",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q03-C",
+    "sample_id": "4249908079104820528:R:1729",
+    "task_id": "4249908079104820528",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q03-D",
+    "sample_id": "4249908079104820528:M:1729",
+    "task_id": "4249908079104820528",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q04-A",
+    "sample_id": "-8793431850990091319:M:2718",
+    "task_id": "-8793431850990091319",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q04-B",
+    "sample_id": "-8793431850990091319:R:2718",
+    "task_id": "-8793431850990091319",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q04-C",
+    "sample_id": "-8793431850990091319:D:2718",
+    "task_id": "-8793431850990091319",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q04-D",
+    "sample_id": "-8793431850990091319:RM:2718",
+    "task_id": "-8793431850990091319",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q05-A",
+    "sample_id": "4991056088698404341:D:1729",
+    "task_id": "4991056088698404341",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q05-B",
+    "sample_id": "4991056088698404341:M:1729",
+    "task_id": "4991056088698404341",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q05-C",
+    "sample_id": "4991056088698404341:R:1729",
+    "task_id": "4991056088698404341",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q05-D",
+    "sample_id": "4991056088698404341:RM:1729",
+    "task_id": "4991056088698404341",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q06-A",
+    "sample_id": "-1892104729672825209:R:2718",
+    "task_id": "-1892104729672825209",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q06-B",
+    "sample_id": "-1892104729672825209:RM:2718",
+    "task_id": "-1892104729672825209",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q06-C",
+    "sample_id": "-1892104729672825209:D:2718",
+    "task_id": "-1892104729672825209",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q06-D",
+    "sample_id": "-1892104729672825209:M:2718",
+    "task_id": "-1892104729672825209",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q07-A",
+    "sample_id": "5650367261587015274:D:1729",
+    "task_id": "5650367261587015274",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q07-B",
+    "sample_id": "5650367261587015274:R:1729",
+    "task_id": "5650367261587015274",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q07-C",
+    "sample_id": "5650367261587015274:RM:1729",
+    "task_id": "5650367261587015274",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q07-D",
+    "sample_id": "5650367261587015274:M:1729",
+    "task_id": "5650367261587015274",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q08-A",
+    "sample_id": "-5915617794689671991:RM:2718",
+    "task_id": "-5915617794689671991",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q08-B",
+    "sample_id": "-5915617794689671991:M:2718",
+    "task_id": "-5915617794689671991",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q08-C",
+    "sample_id": "-5915617794689671991:R:2718",
+    "task_id": "-5915617794689671991",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q08-D",
+    "sample_id": "-5915617794689671991:D:2718",
+    "task_id": "-5915617794689671991",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q09-A",
+    "sample_id": "5282874161727982406:RM:1729",
+    "task_id": "5282874161727982406",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q09-B",
+    "sample_id": "5282874161727982406:M:1729",
+    "task_id": "5282874161727982406",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q09-C",
+    "sample_id": "5282874161727982406:D:1729",
+    "task_id": "5282874161727982406",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q09-D",
+    "sample_id": "5282874161727982406:R:1729",
+    "task_id": "5282874161727982406",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q10-A",
+    "sample_id": "-2959456816814051630:D:2718",
+    "task_id": "-2959456816814051630",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q10-B",
+    "sample_id": "-2959456816814051630:R:2718",
+    "task_id": "-2959456816814051630",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q10-C",
+    "sample_id": "-2959456816814051630:M:2718",
+    "task_id": "-2959456816814051630",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q10-D",
+    "sample_id": "-2959456816814051630:RM:2718",
+    "task_id": "-2959456816814051630",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q11-A",
+    "sample_id": "4588786007774587117:R:1729",
+    "task_id": "4588786007774587117",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q11-B",
+    "sample_id": "4588786007774587117:M:1729",
+    "task_id": "4588786007774587117",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q11-C",
+    "sample_id": "4588786007774587117:D:1729",
+    "task_id": "4588786007774587117",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q11-D",
+    "sample_id": "4588786007774587117:RM:1729",
+    "task_id": "4588786007774587117",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q12-A",
+    "sample_id": "4653868131958586810:D:2718",
+    "task_id": "4653868131958586810",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q12-B",
+    "sample_id": "4653868131958586810:R:2718",
+    "task_id": "4653868131958586810",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q12-C",
+    "sample_id": "4653868131958586810:M:2718",
+    "task_id": "4653868131958586810",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q12-D",
+    "sample_id": "4653868131958586810:RM:2718",
+    "task_id": "4653868131958586810",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q13-A",
+    "sample_id": "9175108727427752581:M:1729",
+    "task_id": "9175108727427752581",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q13-B",
+    "sample_id": "9175108727427752581:RM:1729",
+    "task_id": "9175108727427752581",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q13-C",
+    "sample_id": "9175108727427752581:R:1729",
+    "task_id": "9175108727427752581",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q13-D",
+    "sample_id": "9175108727427752581:D:1729",
+    "task_id": "9175108727427752581",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q14-A",
+    "sample_id": "4679278800954542791:R:2718",
+    "task_id": "4679278800954542791",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q14-B",
+    "sample_id": "4679278800954542791:M:2718",
+    "task_id": "4679278800954542791",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q14-C",
+    "sample_id": "4679278800954542791:RM:2718",
+    "task_id": "4679278800954542791",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q14-D",
+    "sample_id": "4679278800954542791:D:2718",
+    "task_id": "4679278800954542791",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q15-A",
+    "sample_id": "-8462692485910317113:R:1729",
+    "task_id": "-8462692485910317113",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q15-B",
+    "sample_id": "-8462692485910317113:M:1729",
+    "task_id": "-8462692485910317113",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q15-C",
+    "sample_id": "-8462692485910317113:D:1729",
+    "task_id": "-8462692485910317113",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q15-D",
+    "sample_id": "-8462692485910317113:RM:1729",
+    "task_id": "-8462692485910317113",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q16-A",
+    "sample_id": "3369492344935671973:D:2718",
+    "task_id": "3369492344935671973",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q16-B",
+    "sample_id": "3369492344935671973:R:2718",
+    "task_id": "3369492344935671973",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q16-C",
+    "sample_id": "3369492344935671973:M:2718",
+    "task_id": "3369492344935671973",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q16-D",
+    "sample_id": "3369492344935671973:RM:2718",
+    "task_id": "3369492344935671973",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q17-A",
+    "sample_id": "6484856683220400509:R:1729",
+    "task_id": "6484856683220400509",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q17-B",
+    "sample_id": "6484856683220400509:D:1729",
+    "task_id": "6484856683220400509",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q17-C",
+    "sample_id": "6484856683220400509:RM:1729",
+    "task_id": "6484856683220400509",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q17-D",
+    "sample_id": "6484856683220400509:M:1729",
+    "task_id": "6484856683220400509",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q18-A",
+    "sample_id": "-6702031255040326279:M:2718",
+    "task_id": "-6702031255040326279",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q18-B",
+    "sample_id": "-6702031255040326279:D:2718",
+    "task_id": "-6702031255040326279",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q18-C",
+    "sample_id": "-6702031255040326279:R:2718",
+    "task_id": "-6702031255040326279",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q18-D",
+    "sample_id": "-6702031255040326279:RM:2718",
+    "task_id": "-6702031255040326279",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q19-A",
+    "sample_id": "-4488762816493062068:RM:1729",
+    "task_id": "-4488762816493062068",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q19-B",
+    "sample_id": "-4488762816493062068:M:1729",
+    "task_id": "-4488762816493062068",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q19-C",
+    "sample_id": "-4488762816493062068:D:1729",
+    "task_id": "-4488762816493062068",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q19-D",
+    "sample_id": "-4488762816493062068:R:1729",
+    "task_id": "-4488762816493062068",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q20-A",
+    "sample_id": "2162316589148294435:M:2718",
+    "task_id": "2162316589148294435",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q20-B",
+    "sample_id": "2162316589148294435:D:2718",
+    "task_id": "2162316589148294435",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q20-C",
+    "sample_id": "2162316589148294435:R:2718",
+    "task_id": "2162316589148294435",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q20-D",
+    "sample_id": "2162316589148294435:RM:2718",
+    "task_id": "2162316589148294435",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q21-A",
+    "sample_id": "-1684587227477882737:D:1729",
+    "task_id": "-1684587227477882737",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q21-B",
+    "sample_id": "-1684587227477882737:RM:1729",
+    "task_id": "-1684587227477882737",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q21-C",
+    "sample_id": "-1684587227477882737:R:1729",
+    "task_id": "-1684587227477882737",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q21-D",
+    "sample_id": "-1684587227477882737:M:1729",
+    "task_id": "-1684587227477882737",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q22-A",
+    "sample_id": "5304602737964517067:RM:2718",
+    "task_id": "5304602737964517067",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q22-B",
+    "sample_id": "5304602737964517067:D:2718",
+    "task_id": "5304602737964517067",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q22-C",
+    "sample_id": "5304602737964517067:M:2718",
+    "task_id": "5304602737964517067",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q22-D",
+    "sample_id": "5304602737964517067:R:2718",
+    "task_id": "5304602737964517067",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q23-A",
+    "sample_id": "3121525591331971729:R:1729",
+    "task_id": "3121525591331971729",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q23-B",
+    "sample_id": "3121525591331971729:D:1729",
+    "task_id": "3121525591331971729",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q23-C",
+    "sample_id": "3121525591331971729:M:1729",
+    "task_id": "3121525591331971729",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q23-D",
+    "sample_id": "3121525591331971729:RM:1729",
+    "task_id": "3121525591331971729",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q24-A",
+    "sample_id": "8450376111876739069:M:2718",
+    "task_id": "8450376111876739069",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q24-B",
+    "sample_id": "8450376111876739069:RM:2718",
+    "task_id": "8450376111876739069",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q24-C",
+    "sample_id": "8450376111876739069:R:2718",
+    "task_id": "8450376111876739069",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q24-D",
+    "sample_id": "8450376111876739069:D:2718",
+    "task_id": "8450376111876739069",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q25-A",
+    "sample_id": "-1063384813869018084:R:1729",
+    "task_id": "-1063384813869018084",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q25-B",
+    "sample_id": "-1063384813869018084:M:1729",
+    "task_id": "-1063384813869018084",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q25-C",
+    "sample_id": "-1063384813869018084:D:1729",
+    "task_id": "-1063384813869018084",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q25-D",
+    "sample_id": "-1063384813869018084:RM:1729",
+    "task_id": "-1063384813869018084",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q26-A",
+    "sample_id": "-1082515269308681876:D:2718",
+    "task_id": "-1082515269308681876",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q26-B",
+    "sample_id": "-1082515269308681876:RM:2718",
+    "task_id": "-1082515269308681876",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q26-C",
+    "sample_id": "-1082515269308681876:M:2718",
+    "task_id": "-1082515269308681876",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q26-D",
+    "sample_id": "-1082515269308681876:R:2718",
+    "task_id": "-1082515269308681876",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q27-A",
+    "sample_id": "5439610698620690855:M:1729",
+    "task_id": "5439610698620690855",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q27-B",
+    "sample_id": "5439610698620690855:D:1729",
+    "task_id": "5439610698620690855",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q27-C",
+    "sample_id": "5439610698620690855:R:1729",
+    "task_id": "5439610698620690855",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q27-D",
+    "sample_id": "5439610698620690855:RM:1729",
+    "task_id": "5439610698620690855",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q28-A",
+    "sample_id": "3643093465010420057:RM:2718",
+    "task_id": "3643093465010420057",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q28-B",
+    "sample_id": "3643093465010420057:M:2718",
+    "task_id": "3643093465010420057",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q28-C",
+    "sample_id": "3643093465010420057:D:2718",
+    "task_id": "3643093465010420057",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q28-D",
+    "sample_id": "3643093465010420057:R:2718",
+    "task_id": "3643093465010420057",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q29-A",
+    "sample_id": "1628037090770236728:R:1729",
+    "task_id": "1628037090770236728",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q29-B",
+    "sample_id": "1628037090770236728:M:1729",
+    "task_id": "1628037090770236728",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q29-C",
+    "sample_id": "1628037090770236728:D:1729",
+    "task_id": "1628037090770236728",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q29-D",
+    "sample_id": "1628037090770236728:RM:1729",
+    "task_id": "1628037090770236728",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q30-A",
+    "sample_id": "-7795481670164993090:M:2718",
+    "task_id": "-7795481670164993090",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q30-B",
+    "sample_id": "-7795481670164993090:RM:2718",
+    "task_id": "-7795481670164993090",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q30-C",
+    "sample_id": "-7795481670164993090:D:2718",
+    "task_id": "-7795481670164993090",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q30-D",
+    "sample_id": "-7795481670164993090:R:2718",
+    "task_id": "-7795481670164993090",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q31-A",
+    "sample_id": "-3873480976349741199:R:1729",
+    "task_id": "-3873480976349741199",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q31-B",
+    "sample_id": "-3873480976349741199:M:1729",
+    "task_id": "-3873480976349741199",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q31-C",
+    "sample_id": "-3873480976349741199:RM:1729",
+    "task_id": "-3873480976349741199",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q31-D",
+    "sample_id": "-3873480976349741199:D:1729",
+    "task_id": "-3873480976349741199",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q32-A",
+    "sample_id": "-673487982339290600:RM:2718",
+    "task_id": "-673487982339290600",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q32-B",
+    "sample_id": "-673487982339290600:D:2718",
+    "task_id": "-673487982339290600",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q32-C",
+    "sample_id": "-673487982339290600:M:2718",
+    "task_id": "-673487982339290600",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q32-D",
+    "sample_id": "-673487982339290600:R:2718",
+    "task_id": "-673487982339290600",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q33-A",
+    "sample_id": "-5167270820269508215:M:1729",
+    "task_id": "-5167270820269508215",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q33-B",
+    "sample_id": "-5167270820269508215:RM:1729",
+    "task_id": "-5167270820269508215",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q33-C",
+    "sample_id": "-5167270820269508215:R:1729",
+    "task_id": "-5167270820269508215",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q33-D",
+    "sample_id": "-5167270820269508215:D:1729",
+    "task_id": "-5167270820269508215",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q34-A",
+    "sample_id": "6446590656957262079:R:2718",
+    "task_id": "6446590656957262079",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q34-B",
+    "sample_id": "6446590656957262079:RM:2718",
+    "task_id": "6446590656957262079",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q34-C",
+    "sample_id": "6446590656957262079:D:2718",
+    "task_id": "6446590656957262079",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q34-D",
+    "sample_id": "6446590656957262079:M:2718",
+    "task_id": "6446590656957262079",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q35-A",
+    "sample_id": "8073218699432392166:R:1729",
+    "task_id": "8073218699432392166",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q35-B",
+    "sample_id": "8073218699432392166:RM:1729",
+    "task_id": "8073218699432392166",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q35-C",
+    "sample_id": "8073218699432392166:M:1729",
+    "task_id": "8073218699432392166",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q35-D",
+    "sample_id": "8073218699432392166:D:1729",
+    "task_id": "8073218699432392166",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q36-A",
+    "sample_id": "5407802673882771425:D:2718",
+    "task_id": "5407802673882771425",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q36-B",
+    "sample_id": "5407802673882771425:RM:2718",
+    "task_id": "5407802673882771425",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q36-C",
+    "sample_id": "5407802673882771425:R:2718",
+    "task_id": "5407802673882771425",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q36-D",
+    "sample_id": "5407802673882771425:M:2718",
+    "task_id": "5407802673882771425",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q37-A",
+    "sample_id": "2274254713043412591:R:1729",
+    "task_id": "2274254713043412591",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q37-B",
+    "sample_id": "2274254713043412591:M:1729",
+    "task_id": "2274254713043412591",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q37-C",
+    "sample_id": "2274254713043412591:RM:1729",
+    "task_id": "2274254713043412591",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q37-D",
+    "sample_id": "2274254713043412591:D:1729",
+    "task_id": "2274254713043412591",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q38-A",
+    "sample_id": "-5842265707961388968:M:2718",
+    "task_id": "-5842265707961388968",
+    "condition": "M",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q38-B",
+    "sample_id": "-5842265707961388968:RM:2718",
+    "task_id": "-5842265707961388968",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q38-C",
+    "sample_id": "-5842265707961388968:D:2718",
+    "task_id": "-5842265707961388968",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q38-D",
+    "sample_id": "-5842265707961388968:R:2718",
+    "task_id": "-5842265707961388968",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q39-A",
+    "sample_id": "-2902127503107129011:R:1729",
+    "task_id": "-2902127503107129011",
+    "condition": "R",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q39-B",
+    "sample_id": "-2902127503107129011:RM:1729",
+    "task_id": "-2902127503107129011",
+    "condition": "RM",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q39-C",
+    "sample_id": "-2902127503107129011:M:1729",
+    "task_id": "-2902127503107129011",
+    "condition": "M",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q39-D",
+    "sample_id": "-2902127503107129011:D:1729",
+    "task_id": "-2902127503107129011",
+    "condition": "D",
+    "seed": 1729
+  },
+  {
+    "review_id": "Q40-A",
+    "sample_id": "-1474157532052413569:RM:2718",
+    "task_id": "-1474157532052413569",
+    "condition": "RM",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q40-B",
+    "sample_id": "-1474157532052413569:R:2718",
+    "task_id": "-1474157532052413569",
+    "condition": "R",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q40-C",
+    "sample_id": "-1474157532052413569:D:2718",
+    "task_id": "-1474157532052413569",
+    "condition": "D",
+    "seed": 2718
+  },
+  {
+    "review_id": "Q40-D",
+    "sample_id": "-1474157532052413569:M:2718",
+    "task_id": "-1474157532052413569",
+    "condition": "M",
+    "seed": 2718
+  }
+]

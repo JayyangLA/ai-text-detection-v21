@@ -1,0 +1,81 @@
+{
+  "experiment_id": "B2.1",
+  "selection_seed": 20261020,
+  "generation_seeds": [
+    1729,
+    2718
+  ],
+  "dev_seed": 1729,
+  "test_tasks": 100,
+  "conditions": {
+    "D": {
+      "rag": false,
+      "review": false
+    },
+    "R": {
+      "rag": true,
+      "review": false
+    },
+    "M": {
+      "rag": false,
+      "review": true
+    },
+    "RM": {
+      "rag": true,
+      "review": true
+    }
+  },
+  "share_initial_drafts": true,
+  "revision_rounds": 1,
+  "model": {
+    "backend": "api",
+    "provider": "aliyun_model_studio_pay_as_you_go",
+    "region": "cn-beijing",
+    "id": "qwen3.6-plus-2026-04-02",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "enable_thinking": false,
+    "selection_status": "same_generator_as_B2.0"
+  },
+  "sampling": {
+    "temperature": 0.7
+  },
+  "stage_tokens": {
+    "writer": 256,
+    "reviewer": 512,
+    "revision": 256
+  },
+  "word_range": [
+    40,
+    120
+  ],
+  "target_words": [
+    70,
+    90
+  ],
+  "retriever": {
+    "top_k": 3,
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "detection_max_tokens": 128,
+  "detection_min_tokens": 16,
+  "target_fpr": 0.05,
+  "bootstrap_replicates": 2000,
+  "quality_review_tasks": 40,
+  "prompt_version": "B2.1-structured-content-review-v1",
+  "budget_rmb": {
+    "development_limit": 5,
+    "formal_limit": 30,
+    "total_limit": 100
+  },
+  "review_policy": {
+    "max_issues": 3,
+    "max_forwarded_words": 80,
+    "length_owner": "deterministic_tool",
+    "invalid_feedback": "quarantine; forward accepted issues and tool report; no content retries"
+  },
+  "prior_experiments": [
+    "route_b2"
+  ]
+}

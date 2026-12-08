@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "run_signature": "a36a485033b629532143e43f7f219efc99863255349f83cd01d219a2b8330a6d",
+  "conditions": {
+    "D": {
+      "n": 20,
+      "success": 20,
+      "within_40_120_words": 20
+    },
+    "R": {
+      "n": 20,
+      "success": 20,
+      "within_40_120_words": 20
+    },
+    "M": {
+      "n": 20,
+      "success": 20,
+      "within_40_120_words": 20
+    },
+    "RM": {
+      "n": 20,
+      "success": 20,
+      "within_40_120_words": 20
+    }
+  },
+  "detector_scores_used": false,
+  "created_utc": "2026-10-20T14:26:00.226728+00:00"
+}

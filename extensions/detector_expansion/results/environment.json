@@ -1,0 +1,11 @@
+{
+  "python": "3.11.16 | packaged by conda-forge | (main, Sep  2 2026, 23:31:17) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "F:\\Anaconda\\envs\\nlp\\python.exe",
+  "torch": "2.4.1",
+  "transformers": "4.44.2",
+  "numpy": "1.26.4",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "dtype": "float32",
+  "tf32": false
+}

@@ -1,0 +1,18 @@
+{
+  "signature": "859f698b7d5159ada9ab7561c1ab6b0a1af0940e0fb184af5ecfc79c56569f6f",
+  "completed_utc": "2026-11-15T03:02:16.031103+00:00",
+  "score_sha256": "fae8a8592daa25fe54d41cced18966cc6edbc6b5e96bfc8112b00de56c9fb0a6",
+  "audit": {
+    "state_dict_strict": true,
+    "legacy_constant_buffers_removed": [
+      "roberta.embeddings.position_ids"
+    ],
+    "reference_max_logit_error": 0.0,
+    "reference_tokenizer_equal": true,
+    "unique_forward_inputs": 1901,
+    "rows": 1100,
+    "elapsed_seconds": 70.5630000000001,
+    "peak_gpu_allocated_bytes": 1438418944,
+    "peak_gpu_reserved_bytes": 1461714944
+  }
+}

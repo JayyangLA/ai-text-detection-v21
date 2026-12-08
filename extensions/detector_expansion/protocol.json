@@ -1,0 +1,99 @@
+{
+  "created_before_inference_utc": "2026-11-15T03:01:00.800811+00:00",
+  "analysis_status": "post-hoc extension after original B2.1 results",
+  "models": {
+    "radar": {
+      "repo": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+    },
+    "superannotate": {
+      "repo": "SuperAnnotate/ai-detector",
+      "revision": "74b2b8580915c202607c09f64f8170eaa87a6a14"
+    }
+  },
+  "direction": "Official AI-positive scores only; no development-selected sign, no test-selected detector exclusion",
+  "radar_score": "exp(log_softmax(logits)[:,0]) float32; AI-positive",
+  "superannotate_score": "sigmoid(single logit) float32; official preprocessing, sentence chunks, unweighted mean of chunk probabilities",
+  "native_rules": {
+    "radar": {
+      "cutoff": 0.5,
+      "operator": ">",
+      "origin": "Argmax of official two-class probabilities; tie defined as no AI alert"
+    },
+    "superannotate": {
+      "cutoff": 0.7,
+      "operator": ">",
+      "origin": "Study mapping: official generated or probably-generated -> AI alert; preserve all five original categories"
+    }
+  },
+  "calibration": "Per detector and view, 100 independent human calibration texts, rank ceil(101*0.95)=96, strict score>cutoff; target 5%, report actual test FPR",
+  "views": {
+    "native_full": "Full archived answer, native tokenizer max512; RADAR truncates; SuperAnnotate preprocesses and uses official sentence-chunk arithmetic",
+    "primary": "Exact archived decoded GPT2 prefix <=128 tokens; then native detector processing",
+    "matched": "Exact archived common-shortest GPT2 prefix; then native detector processing"
+  },
+  "arithmetic": "FP32, no quantization, eval/inference_mode, CUDA, batch1, TF32 disabled; sequential model loads",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261020,
+    "unit": "100 question blocks preserving shared human, all conditions and both seeds",
+    "estimator": "Mean of per-seed metrics; AUROC includes all cross-class pairs; ties half",
+    "intervals": "Percentile 95% marginal exploratory; calibration thresholds fixed, calibration/selection uncertainty excluded",
+    "contrasts": [
+      "R-D",
+      "M-D",
+      "RM-R",
+      "RM-M",
+      "M-R",
+      "RM-D",
+      "interaction"
+    ],
+    "multiplicity_sensitivity": "Bonferroni percentile intervals within the seven contrasts per metric/detector/view/rule; not across all detectors/views/rules"
+  },
+  "fnr": "1-TPR; missed AI alert includes uncertain SuperAnnotate category, not necessarily explicit human classification",
+  "original_sha256": {
+    "analysis.py": "bd52b31849cf1add6fff7b700ad62adc2edd80ec162feb2673f615557daa3a53",
+    "build_materials.py": "24a721149214b475dc391d4d181fffdb9e52ab35661dc9014cdfb3a505102d44",
+    "case_study.py": "cbce6f146374c8dca5a8a3921f0fd673bdc2d15a16f904d11a5fd862bfa7eed1",
+    "common.py": "c941da039e29ad703be6fc1fd73e21a882654d83c8f2a8b0dec2972def3f7ca3",
+    "config.json": "510b1574f8e9c29b96aa3fc33013a4d08fae06a0eb858aa2ed65d13f09969196",
+    "data/audit.json": "cd93713b556bd280b98b281614a457c59f0df454b83af6a3d4496bd18113cf64",
+    "data/corpus.jsonl": "5776a74a64207fc85c8bca27e1802bb367c82cb96f24497cfb11bae5586ba55d",
+    "data/retrieval.jsonl": "8abc914e9c3630b83a045d625beca90930ce9234221a51733cf7b7fdae598cee",
+    "data/splits.json": "13c944b2f74798b58b99e75c1f32ad5972d57a8427351dec953c836244a7c637",
+    "data/tasks.jsonl": "5893737533f36ecca7c111c24e41f0131431160f49c3c3362884edf00969e58d",
+    "detectors.py": "42973d4b0d2eeb477f5b974a4503269a84c467ddae9adde488dc973cf8493d2e",
+    "development/api_probe_usage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/detector_gate.json": "6743c7ef1691686b7bcba9496010934f0a4e6bb5a425473d2e4f0070b1934f7d",
+    "development/gate.json": "d364677a091030d1cb40022cf382255fbce06d980d69a899ff5f6806ff5e1f2a",
+    "diagnostics.py": "ff44ed8e00f100de54161facc2d440d4a4668a4a0e69e219313ee7241c4aca8b",
+    "experiment.py": "033f0bc7cf63cbf43c6e5912b7aa53a599632df1142fe9bd638dcf8b9febd0e6",
+    "make_report.py": "7dd6f9ac6440b5993fb115c31ac40741079ed456d3f03390e56eab4d931ddd7e",
+    "material_data.py": "b221f1c79b015d4e3382d13418a0dadcfde2b869ffaff26125138f313b180fe1",
+    "output/ppt/v11/CHANGELOG.md": "e028d239faec94012362287f9fefcb20a1a87481b57435470479c83561602c3d",
+    "output/ppt/v11/deliverables/B21_Presentation_ASQA_v11.pptx": "b775de6b98f767d40323b0f31e18904c5f747e122abb1f8c69f75af54c965b8c",
+    "output/ppt/v11/deliverables/B21_英文讲稿与中文翻译_v11.md": "2498ddc36a6188c9553394d5bb28aca09f283b7f41b13b219f5e3ceb3aab6218",
+    "package.py": "af9d8fe9c7a3318e1c03a39b908b50ee09c448db0ef63409fa89a3c3136d7fcc",
+    "prepare.py": "7f4472ccc8b26502285b2016f6daa795bd58adb6ee650b80115c6cf37e79e79d",
+    "PROTOCOL.md": "d6ac04cda7a776f9c1e21e818316a9994673f3d0dc4ea2c6427b062971e2a5ec",
+    "quality.py": "26c84f04000768b54ebe58aa31ca9b7d58dc2892736ef86fd2bda89b29835bdf",
+    "restore_models.py": "0a99046b2e3a80ee919c8e0133c6ff66e82bea9b9c0de09f1866922fb89bf73f",
+    "results/api_calls.jsonl": "bc1feff4c8aae8fde7013e7f9d2e808d3c03bc761c41b12de191272ec87b45f4",
+    "results/dev_generations.jsonl": "329036a5cc50ccad9f63e78955708c6cfa67483c0a183bff7325d6fbd62bcf1b",
+    "results/dev_manifest.json": "5bdc9afd4a826a762b2476036369b86e8147cf1286c1111fad947d91acb01d6f",
+    "results/final_results.jsonl": "1973c43b849d83f872cbe3beaf1d837f941d46d5a58e3c679e8ff260ccf0d542",
+    "results/metrics.json": "ddefd13229c182ce71816c32429d24da551ec1c7432673293d99c3f7e6f9da1b",
+    "results/resume_verification.json": "5cb648e0a6c4abbb9cbb778c43e793bb31c6d7f5bd5c872c3978dd3b5a28173a",
+    "results/scores.jsonl": "21eacbd32a84dce18761eb51703690eb03c80d327e1cf9d515a19809f2713f02",
+    "results/scores.manifest.json": "d8d9198076b4e61644c19160f139087e1a635071b1b46b40249fd97dd6c3b0ae",
+    "results/scores_dev.jsonl": "eb56b72af29a568bc271d3f40c40f2730d67f6010bad336138e78cdc93fef0ca",
+    "results/scores_dev.manifest.json": "6c4745d3b502b72dedde5f11b0719f30abe36426b79244a15778f1f552ecaec4",
+    "results/stage_diagnostics.json": "ef69e6fc3fdcce302eae7414ee1151d1f53b3ac81ee8aa33be2f8ed218a650e7",
+    "results/test_generations.jsonl": "52618e9b3361b6be0d0a7c47244d0af28087323fe822095d775ce0e0331aab74",
+    "results/test_manifest.json": "ccf31ff78666b1d7232582bbffc7a20e3e920824e7f648470e8950a8fbe416b3",
+    "results/verification.json": "ae9634ab8f9188202bf5f160264ca07c44620a2343846895d455432fa21c418b",
+    "review_tools.py": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "verify.py": "53ddbe00bd2aff4f73df00dc4e8d85b63d9af29f3a6834345e0ff0f51d3d139c",
+    "verify_resume.py": "8c70d51d459d1ee5021b409c168abcd65c898fec73604f63371e44a772ec28db"
+  }
+}

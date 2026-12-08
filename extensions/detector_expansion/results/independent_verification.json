@@ -1,0 +1,21 @@
+{
+  "radar": {
+    "official_API_score_checks": 45,
+    "max_probability_error": 0.0,
+    "independent_Mann_Whitney_AUROC_checks": 48,
+    "max_native_full_tokens": 161,
+    "truncated_chunks": 0,
+    "checkpoint_sha256_verified": true
+  },
+  "superannotate": {
+    "official_API_score_checks": 45,
+    "max_probability_error": 0.0,
+    "independent_Mann_Whitney_AUROC_checks": 48,
+    "max_native_full_tokens": 161,
+    "truncated_chunks": 0,
+    "checkpoint_sha256_verified": true
+  },
+  "archived_original_AUROC_reproduced": 48,
+  "original_files_unchanged": true,
+  "completed_utc": "2026-11-15T03:06:16.186880+00:00"
+}

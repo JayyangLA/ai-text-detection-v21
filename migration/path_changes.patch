@@ -1,0 +1,408 @@
+--- original/common.py
++++ B21/common.py
+@@ -2,8 +2,8 @@
+ from pathlib import Path
+ import sys
+ ROOT=Path(__file__).resolve().parent
+-B1=ROOT.parent/'route_b'
+-sys.path.insert(0,str(B1))
++B1=ROOT/'dependencies/data'
++sys.path.insert(0,str(ROOT/'dependencies/shared'))
+ from core import (IndexedBM25,curvature,digest,model_fingerprint,ngram_overlap,normalized,
+                   prediction,read_json,read_jsonl,stable_hash,threshold,write_json,write_jsonl)
+ from datetime import datetime,timezone
+@@ -12,7 +12,7 @@
+ def dependency_hashes():
+     """Hash implementations, not just the files that import them."""
+     paths=['common.py','review_tools.py','prepare.py','config.json',
+-           '../route_b/core.py','../harness_demo/retriever.py']
++           'dependencies/shared/core.py','dependencies/shared/retriever.py']
+     return {p:digest((ROOT/p).read_bytes()) for p in paths}
+ def append(path,obj):
+     import json
+--- original/dependencies/shared/core.py
++++ B21/dependencies/shared/core.py
+@@ -9,7 +9,7 @@
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parent
+-sys.path.insert(0, str(ROOT.parent/'harness_demo'))
++sys.path.insert(0, str(ROOT))
+ from retriever import BM25, tokenize_zh
+ 
+ SYSTEM = ('Answer the question in clear English prose, addressing relevant interpretations if it is ambiguous. '
+--- original/prepare.py
++++ B21/prepare.py
+@@ -3,8 +3,8 @@
+ from common import *
+ def main():
+     c=config()
+-    raw=read_json(B1/'data/raw/ASQA.json')['dev']
+-    b1=read_jsonl(B1/'data/processed/tasks.jsonl')
++    raw=read_json(B1/'raw/ASQA.json')['dev']
++    b1=read_jsonl(B1/'previous_selection/tasks.jsonl')
+     candidates=[]
+     for task_id,r in raw.items():
+         human=r['annotations'][0]['long_answer'].strip()
+@@ -30,7 +30,7 @@
+         qsets.append(tokens)
+     groups=defaultdict(list)
+     for i,r in enumerate(candidates):groups[find(i)].append(r)
+-    b2=read_jsonl(ROOT.parent/'route_b2/data/tasks.jsonl')
++    b2=read_jsonl(ROOT/'dependencies/data/previous_b20_tasks.jsonl')
+     old_ids={t['task_id'] for t in b1+b2}
+     available=[g for g in groups.values() if not old_ids.intersection(r['task_id'] for r in g)]
+     representatives=[]
+@@ -44,7 +44,7 @@
+         if t['split'] in ['dev','calibration']:
+             tasks.append({**t,'b1_reused':True})
+     tasks += [{**r,'split':'test','b1_reused':False} for r in representatives[:c['test_tasks']]]
+-    corpus=read_jsonl(B1/'data/processed/corpus.jsonl')
++    corpus=read_jsonl(B1/'previous_selection/corpus.jsonl')
+     # Remove exact full selected human answers from passage bodies; do not remove
+     # legitimate shorter source overlap. Generation never sees annotations.
+     answers=[normalized(t['human_text']) for t in tasks]
+@@ -69,8 +69,8 @@
+         'unseen_clusters_after_excluding_b1':len(available),'counts':dict(Counter(t['split'] for t in tasks)),
+         'prior_unique_task_count':len(old_ids),'new_test_overlap_prior':len(old_ids & {t['task_id'] for t in tasks if t['split']=='test'}),'corpus_documents':len(kept),
+         'complete_reference_passages_removed':removed,'all_retrieval_no_hit':sum(r['no_hit'] for r in retrieval),
+-        'sources':{'asqa':digest((B1/'data/raw/ASQA.json').read_bytes()),'b1_tasks':digest((B1/'data/processed/tasks.jsonl').read_bytes()),
+-                   'b1_corpus':digest((B1/'data/processed/corpus.jsonl').read_bytes())},
++        'sources':{'asqa':digest((B1/'raw/ASQA.json').read_bytes()),'b1_tasks':digest((B1/'previous_selection/tasks.jsonl').read_bytes()),
++                   'b1_corpus':digest((B1/'previous_selection/corpus.jsonl').read_bytes())},
+         'files_sha256':{p.name:digest(p.read_bytes()) for p in dest.glob('*.jsonl')},
+         'test_selection':'Entire B1/B2-related clusters excluded; hash order independent of model/detector scores',
+         'implementation_sha256':dependency_hashes()})
+--- original/analysis.py
++++ B21/analysis.py
+@@ -141,8 +141,8 @@
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',choices=['score','evaluate'])
+-    p.add_argument('--gpt2-path',default=str(ROOT.parent/'route_a/models/gpt2'))
+-    p.add_argument('--roberta-path',default=str(Path.home()/'.cache/huggingface/hub/models--roberta-base-openai-detector/snapshots/6cba99c003b711c7fe94f8a3aa2be35a792cb6fa'))
++    p.add_argument('--gpt2-path',default=str(ROOT/'dependencies/models/gpt2'))
++    p.add_argument('--roberta-path',default=str(ROOT/'dependencies/models/roberta'))
+     p.add_argument('--device',default='cuda');args=p.parse_args();globals()[args.stage](args)
+ 
+ if __name__=='__main__':main()
+--- original/detectors.py
++++ B21/detectors.py
+@@ -27,8 +27,8 @@
+     import torch,transformers
+     from transformers import AutoTokenizer,AutoModelForCausalLM,AutoModelForSequenceClassification,AutoConfig,AutoModel,PreTrainedModel
+     torch.set_num_threads(4)
+-    gp=ROOT.parent/'route_a/models/gpt2'
+-    rp=Path.home()/'.cache/huggingface/hub/models--roberta-base-openai-detector/snapshots/6cba99c003b711c7fe94f8a3aa2be35a792cb6fa'
++    gp=ROOT/'dependencies/models/gpt2'
++    rp=ROOT/'dependencies/models/roberta'
+     dp=ROOT/'models/desklib'
+     models={name:fingerprint(p) for name,p in [('gpt2',gp),('roberta',rp),('desklib',dp)]}
+     impl={**dependency_hashes(),'detectors.py':digest(Path(__file__).read_bytes())}
+--- original/restore_models.py
++++ B21/restore_models.py
+@@ -6,8 +6,8 @@
+ import requests
+ ROOT=Path(__file__).resolve().parent
+ REPOS={
+- 'gpt2':('openai-community/gpt2','607a30d783dfa663caf39e06633721c8d4cfcd7e',ROOT.parent/'route_a/models/gpt2'),
+- 'roberta':('openai-community/roberta-base-openai-detector','6cba99c003b711c7fe94f8a3aa2be35a792cb6fa',Path.home()/'.cache/huggingface/hub/models--roberta-base-openai-detector/snapshots/6cba99c003b711c7fe94f8a3aa2be35a792cb6fa'),
++ 'gpt2':('openai-community/gpt2','607a30d783dfa663caf39e06633721c8d4cfcd7e',ROOT/'dependencies/models/gpt2'),
++ 'roberta':('openai-community/roberta-base-openai-detector','6cba99c003b711c7fe94f8a3aa2be35a792cb6fa',ROOT/'dependencies/models/roberta'),
+  'desklib':('desklib/ai-text-detector-v1.01','5fdea974cd4287c61674951ec78803aa274e2fb7',ROOT/'models/desklib')}
+ def sha(p):
+  h=hashlib.sha256()
+--- original/analysis.py
++++ B21/analysis.py
+@@ -8,6 +8,8 @@
+ from collections import defaultdict, Counter
+ from pathlib import Path
+ from common import ROOT, config, curvature, digest, model_fingerprint, ngram_overlap, normalized, now, prediction, read_json, read_jsonl, stable_hash, threshold, write_json, write_jsonl,dependency_hashes
++
++from portability import frozen_path, verify_portable_code
+ 
+ DETECTORS=['fast_gpt2','roberta','desklib','likelihood_gpt2']
+ CONDS=['D','R','M','RM']
+@@ -46,12 +48,13 @@
+             'interaction':(v[3]-v[1])-(v[2]-v[0]),'RM-M':v[3]-v[2]}
+ 
+ def evaluate(args):
++    verify_portable_code()
+     import numpy as np
+     manifest=read_json(ROOT/'results/scores.manifest.json')
+     if digest((ROOT/'results/scores.jsonl').read_bytes())!=manifest['scores_sha256']:
+         raise ValueError('Archived score file changed; refuse evaluation')
+     for p,sha in manifest['inputs']['files'].items():
+-        if digest((ROOT/p).read_bytes())!=sha:raise ValueError('Frozen scorer dependency changed: '+p)
++        if digest(frozen_path(p).read_bytes())!=sha:raise ValueError('Frozen scorer dependency changed: '+p)
+     c=config();rows=read_jsonl(ROOT/'results/scores.jsonl'); tasks=read_jsonl(ROOT/'data/tasks.jsonl')
+     gate=read_json(ROOT/'development/detector_gate.json')
+     active=DETECTORS+['calibrated_'+d for d in DETECTORS]
+--- original/diagnostics.py
++++ B21/diagnostics.py
+@@ -16,7 +16,7 @@
+                                   'output_capped':sum(r.get('finish_reason')=='length' for r in rows)}
+     reviews=[r['review_validation'] for r in final if 'review_validation' in r]
+     reasons=Counter(x['reason'] for r in reviews for x in r['rejected_issues'])
+-    old=read_jsonl(ROOT.parent/'route_b2/results/api_calls.jsonl')
++    old=read_jsonl(ROOT/'dependencies/previous_run/results/api_calls.jsonl')
+     old_reviews=[r for r in old if r['split']=='test' and r['stage']=='reviewer']
+     result={'created_utc':now(),'stage_summary':stages,'formal_review_validation':{
+         'n':len(reviews),'parse_status':dict(Counter(r['parse_status'] for r in reviews)),
+--- original/experiment.py
++++ B21/experiment.py
+@@ -62,7 +62,7 @@
+         self.probe_cost = sum(r['cost_estimate_rmb'] for r in read_jsonl(ROOT/'development/api_probe_usage.jsonl')) if (ROOT/'development/api_probe_usage.jsonl').exists() else 0.
+         self.prior_cost=0.
+         for name in c.get('prior_experiments',[]):
+-            previous=ROOT.parent/name
++            previous=ROOT/'dependencies/previous_run' if name=='route_b2' else ROOT/'dependencies'/name
+             if (previous/'results/api_calls.jsonl').exists():
+                 self.prior_cost+=sum(r['budget_cost_rmb'] for r in read_jsonl(previous/'results/api_calls.jsonl'))
+             if (previous/'development/api_probe_usage.jsonl').exists():
+--- original/tests/test_workflow.py
++++ B21/tests/test_workflow.py
+@@ -103,7 +103,7 @@
+ 
+     def test_dependency_signature_tracks_real_curvature_implementation(self):
+         from common import dependency_hashes
+-        self.assertIn('../route_b/core.py',dependency_hashes())
+-        self.assertIn('../harness_demo/retriever.py',dependency_hashes())
++        self.assertIn('dependencies/shared/core.py',dependency_hashes())
++        self.assertIn('dependencies/shared/retriever.py',dependency_hashes())
+ 
+ if __name__=='__main__':unittest.main()
+--- original/verify.py
++++ B21/verify.py
+@@ -6,11 +6,13 @@
+ from pathlib import Path
+ from common import ROOT, config, digest, now, read_json, read_jsonl, stable_hash, write_json
+ from review_tools import validate_review,revision_feedback,length_report
++from portability import frozen_path, verify_portable_code
+ 
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--gpt2-path',default=str(ROOT.parent/'route_a/models/gpt2'))
++    parser.add_argument('--gpt2-path',default=str(ROOT/'dependencies/models/gpt2'))
+     args=parser.parse_args()
++    verify_portable_code()
+     c=config();tasks=read_jsonl(ROOT/'data/tasks.jsonl');tm={t['task_id']:t for t in tasks}
+     retrieval={r['task_id']:r for r in read_jsonl(ROOT/'data/retrieval.jsonl')}
+     manifest=read_json(ROOT/'results/test_manifest.json');run=ROOT/'runs'/manifest['run_signature']
+@@ -19,7 +21,7 @@
+         nonlocal checks
+         checks+=1
+         if not ok:raise AssertionError(label)
+-    for path,value in frozen['inputs']['files'].items():check(digest((ROOT/path).read_bytes())==value,'Frozen generation input changed: '+path)
++    for path,value in frozen['inputs']['files'].items():check(digest(frozen_path(path).read_bytes())==value,'Frozen generation input changed: '+path)
+     check(read_json(ROOT/'development/gate.json')['run_signature']==manifest['run_signature'],'Development/formal signature differs')
+     for split in ['dev','test']:
+         gen=read_jsonl(ROOT/f'results/{split}_generations.jsonl')
+@@ -99,11 +101,11 @@
+     for r in final:
+         check(r['text_sha256']==digest(r['final_text']),'JSONL final hash')
+         for d in r['detectors'].values():check(d['prediction']==int(d['score']>d['threshold']) if d['score'] is not None else d['prediction'] is None,'Final prediction')
+-    b1=set(t['task_id'] for t in read_jsonl(ROOT.parent/'route_b/data/processed/tasks.jsonl'))
+-    b1|={t['task_id'] for t in read_jsonl(ROOT.parent/'route_b2/data/tasks.jsonl')}
++    b1=set(t['task_id'] for t in read_jsonl(ROOT/'dependencies/data/previous_selection/tasks.jsonl'))
++    b1|={t['task_id'] for t in read_jsonl(ROOT/'dependencies/data/previous_b20_tasks.jsonl')}
+     check(not b1&{t['task_id'] for t in tasks if t['split']=='test'},'New test overlaps B1')
+     score_manifest=read_json(ROOT/'results/scores.manifest.json')
+-    for p,sha in score_manifest['inputs']['files'].items():check(digest((ROOT/p).read_bytes())==sha,'Scorer dependency changed '+p)
++    for p,sha in score_manifest['inputs']['files'].items():check(digest(frozen_path(p).read_bytes())==sha,'Scorer dependency changed '+p)
+     check(score_manifest['scores_sha256']==digest((ROOT/'results/scores.jsonl').read_bytes()),'Score file hash')
+     check(Counter({r['cache_key']:r['split'] for r in calls}.values())=={'dev':120,'test':1200},'Unique stage coverage')
+     check(all(1<=r['attempt']<=3 for r in calls),'Retry bound')
+@@ -111,6 +113,6 @@
+     report={'status':'passed','checks':checks,'created_utc':now(),'final_test_texts':900,'scored_texts':1100,
+         'stage_requests':len(calls),'method':'independent rank AUROC, calibration order statistic, stage/prompt/input/hash reconstruction',
+         'hashes':{p:digest((ROOT/p).read_bytes()) for p in ['config.json','results/final_results.jsonl','results/metrics.json','results/scores.jsonl']}}
+-    write_json(ROOT/'results/verification.json',report);print(json.dumps(report,indent=2))
++    write_json(ROOT/'build/verification/independent.json',report);print(json.dumps(report,indent=2))
+ 
+ if __name__=='__main__':main()
+--- original/verify_resume.py
++++ B21/verify_resume.py
+@@ -18,7 +18,7 @@
+                     if r!=actual[r['sample_id']]:raise AssertionError('Resume output differs from original')
+                     count+=1
+     if digest(calls.read_bytes())!=before:raise AssertionError('Resume changed API ledger')
+-    write_json(ROOT/'results/resume_verification.json',{'status':'passed','created_utc':now(),'exact_final_rows_replayed':count,
++    write_json(ROOT/'build/verification/resume.json',{'status':'passed','created_utc':now(),'exact_final_rows_replayed':count,
+         'api_transport_calls':0,'api_ledger_unchanged':True,'method':'All actual dev/test workflows replayed from stage cache with HTTP transport forbidden'})
+     print('Offline resume passed:',count,'identical final rows; zero API calls')
+ 
+--- original/extensions/asqa_auto/source/evaluate.py
++++ B21/extensions/asqa_auto/source/evaluate.py
+@@ -1,7 +1,7 @@
+ """Offline ASQA official checkpoint/scorer, modern inference adapter; never generates text."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,platform,importlib.metadata
+-ROOT=Path(__file__).resolve().parents[1];BASE=ROOT.parents[2];B21=BASE/'route_b21'
++ROOT=Path(__file__).resolve().parents[1];BASE=ROOT.parents[1];B21=BASE
+ sys.path[:0]=[str(ROOT/'cache/python_deps'),str(ROOT/'source/vendor')]
+ os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',NLTK_DATA=str(ROOT/'cache/nltk_data'))
+ import numpy as np
+@@ -29,15 +29,16 @@
+ def snapshot():
+  paths=[p for d in ['results','data','runs','development','report','output'] for p in (B21/d).rglob('*') if p.is_file()]
+  paths += [p for p in B21.iterdir() if p.is_file()]
+- paths += [BASE/'route_b/data/raw/ASQA.json']
++ paths += [BASE/'dependencies/data/raw/ASQA.json']
+  return {str(p.relative_to(BASE)):sha(p) for p in sorted(set(paths))}
+ class Rows(list):
+  def __getitem__(self,key):return [r[key] for r in self] if isinstance(key,str) else super().__getitem__(key)
+ def main():
+- start=time.monotonic();initial=snapshot();snapfile=RESULTS/'frozen_inputs_sha256.json'
+- if snapfile.exists():assert json.loads(snapfile.read_text(encoding='utf8'))==initial,'Frozen input changed'
++ start=time.monotonic();initial=snapshot();snapfile=RESULTS/'portable_inputs_sha256.json'
++ if snapfile.exists():
++  assert json.loads(snapfile.read_text(encoding='utf8'))==initial,'Portable input snapshot changed'
+  else:save(snapfile,initial)
+- rows=jsonl(B21/'results/test_generations.jsonl');raw=json.loads((BASE/'route_b/data/raw/ASQA.json').read_text(encoding='utf8'))['dev']
++ rows=jsonl(B21/'results/test_generations.jsonl');raw=json.loads((BASE/'dependencies/data/raw/ASQA.json').read_text(encoding='utf8'))['dev']
+  assert len(rows)==800 and len({r['sample_id'] for r in rows})==800
+  ids=sorted({r['task_id'] for r in rows});assert len(ids)==100
+  assert {(r['task_id'],r['condition'],r['seed']) for r in rows}=={(i,c,s) for i in ids for c in CONDS for s in SEEDS}
+@@ -52,7 +53,7 @@
+  import torch,transformers
+  from transformers import AutoTokenizer,AutoModelForQuestionAnswering
+  torch.manual_seed(20261028);torch.set_num_threads(4)
+- modelpath=BASE/'shared_models/asqa_roberta_squad'
++ modelpath=BASE/'dependencies/models/asqa_roberta_squad'
+  tok=AutoTokenizer.from_pretrained(modelpath,local_files_only=True,use_fast=True)
+  enc=tok(examples['question'],examples['context'],truncation='only_second',max_length=384,stride=128,return_overflowing_tokens=True,return_offsets_mapping=True,padding='max_length')
+  features=[]
+--- original/extensions/asqa_auto/source/download_assets.py
++++ B21/extensions/asqa_auto/source/download_assets.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ import requests, hashlib, json, time, xml.etree.ElementTree as ET
+-ROOT=Path(__file__).resolve().parents[1];BASE=ROOT.parents[2]
+-VENDOR=ROOT/'source/vendor';MODEL=BASE/'shared_models/asqa_roberta_squad'
++ROOT=Path(__file__).resolve().parents[1];BASE=ROOT.parents[1]
++VENDOR=ROOT/'source/vendor';MODEL=BASE/'dependencies/models/asqa_roberta_squad'
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def get(url,p,md5=None):
+  p.parent.mkdir(parents=True,exist_ok=True)
+--- original/extensions/detector_expansion/source/analyze.py
++++ B21/extensions/detector_expansion/source/analyze.py
+@@ -26,7 +26,7 @@
+             'degenerate_bootstrap':bool(np.all(draws==draws[0]))}
+ 
+ def main():
+-    p=protocol();assert original_hashes()==p['original_sha256']
++    p=protocol();validate_archived_inputs(p['original_sha256'])
+     baseline=rows(BASE/'results/scores.jsonl');cfg=read(BASE/'config.json')
+     assert cfg['generation_seeds']==SEEDS
+     RESULT.mkdir(exist_ok=True)
+@@ -116,7 +116,7 @@
+                 traces[name+'_'+view+'_'+rulename]=draws
+                 print(name,view,rulename,'AUC',np.round(obs_auc,4).tolist(),'TPR',np.round(obs_tpr,3).tolist(),'FPR',fpr,flush=True)
+                 for k in ['M-D','M-R']:print(k,json.dumps(comparisons[k]),flush=True)
+-    assert original_hashes()==p['original_sha256']
++    validate_archived_inputs(p['original_sha256'])
+     verification={'original_files_unchanged':True,'original_files_checked':len(p['original_sha256']),
+       'score_hashes_valid':True,'all_100_question_blocks_complete':True,'rank_auc_crosscheck':True,
+       'vectorized_bootstrap_vs_explicit_resample_checks':8*2*3,'fnr_complements_tpr_and_intervals':True,
+--- original/extensions/detector_expansion/source/compare_r_m.py
++++ B21/extensions/detector_expansion/source/compare_r_m.py
+@@ -2,7 +2,7 @@
+ from run import *
+ 
+ def main():
+-    p=protocol();assert original_hashes()==p['original_sha256']
++    p=protocol();validate_archived_inputs(p['original_sha256'])
+     old=read(BASE/'results/metrics.json');new=read(RESULT/'summary.json')
+     archived=read(BASE/'extensions/rag_review_compare/results/summary.json')
+     raw=rows(BASE/'results/scores.jsonl')
+@@ -32,7 +32,7 @@
+       'R_minus_M_auroc':negate(item['contrasts']['M-R']['auroc'])})
+     for o in output:
+         g=o['conditions'];assert abs(o['R_minus_M_fnr']['estimate']-(g['R']['fnr']-g['M']['fnr']))<1e-12
+-    assert original_hashes()==p['original_sha256']
++    validate_archived_inputs(p['original_sha256'])
+     result={'created_utc':now(),'comparison':'R minus M; positive FNR difference means R is missed more often',
+       'bootstrap':'2000 shared question-block draws, fixed cutoffs, mean of two seeds; marginal exploratory intervals',
+       'original_files_unchanged':True,'comparisons':output}
+--- original/extensions/detector_expansion/source/run.py
++++ B21/extensions/detector_expansion/source/run.py
+@@ -11,6 +11,8 @@
+ import numpy as np
+ 
+ BASE=EXT.parents[1]
++sys.path.insert(0,str(BASE))
++from portability import validate_archived_inputs
+ RESULT=EXT/'results'
+ VIEWS=['native_full','primary','matched']
+ CONDS=['D','R','M','RM']
+@@ -70,7 +72,7 @@
+     import torch
+     from transformers import RobertaConfig,RobertaForSequenceClassification,RobertaModel,RobertaTokenizer,RobertaTokenizerFast
+     from safetensors.torch import load_file
+-    path=Path(manifest['models'][name]['path'])
++    path=BASE/'dependencies/models/detector_expansion'/name
+     for fn,h in manifest['models'][name]['sha256'].items():
+         assert sha(path/fn)==h,('Checkpoint changed',name,fn)
+     if name=='radar':
+@@ -82,7 +84,7 @@
+         class SuperAnnotate(torch.nn.Module):
+             def __init__(self):
+                 super().__init__()
+-                self.roberta=RobertaModel(RobertaConfig.from_json_file(BASE/'models/detector_expansion/roberta_large_config.json'),add_pooling_layer=False)
++                self.roberta=RobertaModel(RobertaConfig.from_json_file(BASE/'dependencies/models/detector_expansion/roberta_large_config.json'),add_pooling_layer=False)
+                 self.dropout=torch.nn.Dropout(cfg['classifier_dropout'])
+                 self.dense=torch.nn.Linear(self.roberta.config.hidden_size,cfg['num_labels'])
+             def forward(self,**inputs):
+@@ -138,7 +140,7 @@
+             sys.modules[lossname]=module(lossname,EXT/'source/upstream/bce_smoothed_loss.py')
+             reference=module('official_sa_classifier',EXT/'source/upstream/roberta_classifier.py').RobertaClassifier
+             from transformers import RobertaTokenizerFast
+-            fast=RobertaTokenizerFast.from_pretrained(Path(manifest['models'][name]['path']),local_files_only=True)
++            fast=RobertaTokenizerFast.from_pretrained(BASE/'dependencies/models/detector_expansion'/name,local_files_only=True)
+         with torch.inference_mode():
+             for i,r in enumerate(inputs):
+                 out={k:r[k] for k in ['sample_id','task_id','split','condition','seed','label']};out['views']={}
+--- original/extensions/detector_expansion/source/verify.py
++++ B21/extensions/detector_expansion/source/verify.py
+@@ -22,7 +22,7 @@
+     official_pre=module('reference_pre',EXT/'source/upstream/preprocessing.py').preprocessing_text
+     audit={}
+     for name in ['radar','superannotate']:
+-        path=Path(manifest['models'][name]['path']);data=rows(RESULT/(name+'_scores.jsonl'))
++        path=BASE/'dependencies/models/detector_expansion'/name;data=rows(RESULT/(name+'_scores.jsonl'))
+         chosen={}
+         for r in data:chosen.setdefault((r['split'],r['condition'],r['seed']),r)
+         tok=AutoTokenizer.from_pretrained(path,local_files_only=True)
+@@ -35,7 +35,7 @@
+             sys.modules[lossname]=module(lossname,EXT/'source/upstream/bce_smoothed_loss.py')
+             refclass=module('reference_official_classifier',EXT/'source/upstream/roberta_classifier.py').RobertaClassifier
+             # Replace only the redundant base-weight download; the full checkpoint supplies every parameter.
+-            with patch.object(RobertaModel,'from_pretrained',side_effect=lambda *a,**kw:RobertaModel(RobertaConfig.from_json_file(BASE/'models/detector_expansion/roberta_large_config.json'),add_pooling_layer=False)):
++            with patch.object(RobertaModel,'from_pretrained',side_effect=lambda *a,**kw:RobertaModel(RobertaConfig.from_json_file(BASE/'dependencies/models/detector_expansion/roberta_large_config.json'),add_pooling_layer=False)):
+                 model=refclass(read(path/'config.json'))
+             state=load_file(path/'model.safetensors');model.load_state_dict(state,strict=True)
+         del state;gc.collect();model.eval().to('cuda')
+--- original/extensions/detector_expansion/source/prepare.py
++++ B21/extensions/detector_expansion/source/prepare.py
+@@ -6,7 +6,7 @@
+ 
+ EXT = Path(__file__).resolve().parents[1]
+ BASE = EXT.parents[1]
+-MODELS = BASE / 'models' / 'detector_expansion'
++MODELS = BASE / 'dependencies/models' / 'detector_expansion'
+ REPOS = {'radar': 'TrustSafeAI/RADAR-Vicuna-7B', 'superannotate': 'SuperAnnotate/ai-detector'}
+ 
+ def sha(path):
+@@ -47,9 +47,9 @@
+     existing=EXT/'model_manifest.json'
+     if existing.exists():
+         manifest=json.loads(existing.read_text(encoding='utf8'))
+-        for model in manifest['models'].values():
++        for name, model in manifest['models'].items():
+             for fn,h in model['sha256'].items():
+-                assert sha(Path(model['path'])/fn)==h,('Pinned file changed',fn)
++                assert sha(MODELS/name/fn)==h,('Pinned file changed',fn)
+         for fn,entry in manifest['upstream'].items():assert sha(EXT/'source/upstream'/fn)==entry['sha256']
+         print('Reusing verified pinned model manifest',flush=True)
+         return

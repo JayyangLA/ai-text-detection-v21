@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "submission_version": "v03",
+  "single_top_level_directory": "B21",
+  "checks": {
+    "status": "passed",
+    "rows": 900,
+    "ai_rows": 800,
+    "human_rows": 100,
+    "five_primary_detectors_per_row": true,
+    "detector_view_records_checked": 10800,
+    "answer_metadata_unchanged": true,
+    "score_threshold_prediction_checks": true,
+    "input_and_full_answer_hash_checks": true,
+    "new_inference_calls": 0,
+    "offline_verify_returncode": 0,
+    "network_prohibited": true,
+    "negative_checks_rejected": [
+      "duplicate_id",
+      "wrong_radar_score",
+      "wrong_superannotate_cutoff",
+      "changed_answer"
+    ],
+    "export_results_byte_identical": true
+  },
+  "baseline_unit_tests": 15,
+  "baseline_independent_checks": 34729,
+  "offline_replayed_answers": 880,
+  "new_inference_calls": 0,
+  "frozen_original_results_preserved": true,
+  "v02_retained": true,
+  "five_detectors": [
+    "fast_gpt2",
+    "roberta",
+    "desklib",
+    "radar",
+    "superannotate"
+  ],
+  "primary_result_view": "primary",
+  "main_file_in_package": "B21/results/submission_final_results.jsonl",
+  "ai_only_file_in_package": "B21/results/submission_ai_test_outputs.jsonl"
+}

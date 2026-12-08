@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "human_evaluation_performed": false,
+  "elapsed_seconds": 327.0630000000001,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "dtype": "float32",
+  "attention": "eager",
+  "batch_size": 2,
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct  6 2026, 23:51:21) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.19.0",
+    "numpy": "2.4.6",
+    "nltk": "3.9.2",
+    "rouge-score": "0.1.2",
+    "absl-py": "2.3.1",
+    "tokenizers": "0.23.3"
+  },
+  "source_sha256": "3cb4e3bed7c3a6b7995bea78b86190e28beaaa6effef605489a4cdfbe7f551c3",
+  "input_sha256": "52618e9b3361b6be0d0a7c47244d0af28087323fe822095d775ce0e0331aab74",
+  "frozen_files_verified": 1399,
+  "cache_key": "8e782c7d48ff926c5aaf98822ebb9c6b45f213e6a3400b15ffcdb5188a6f1650",
+  "qa_coverage_complete": true,
+  "official_per_answer_aggregation_checks_passed": true,
+  "inference_adapter": "Local modern Transformers forwards + unmodified HF v4.17.0 run_qa postprocessing; original ASQA scorer unmodified; cached nltk import download suppressed."
+}

@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "verified_at": "2026-10-28T16:19:28.091273+00:00",
+  "original_files_unchanged": 1399,
+  "official_asset_hashes_verified": 12,
+  "answers": 800,
+  "question_seed_condition_grid": "100 x 2 x 4",
+  "qa_predictions": 2936,
+  "all_reader_inputs_are_existing_full_answers": true,
+  "predictions_are_spans_or_null": true,
+  "official_score_arithmetic_verified": true,
+  "checkpoint_and_adapter_fingerprints_verified": true,
+  "unchanged_chart_parts_and_workbooks": 6,
+  "human_evaluation_performed": false,
+  "new_generator_calls": 0,
+  "report_pages": 6,
+  "presentation_slides": 10,
+  "bilingual_notes": 10,
+  "visual_review": "All 10 final PPT slides inspected at 1280x720. All 6 final PDF pages rendered and inspected.",
+  "native_powerpoint_open_test": false,
+  "files": {
+    "route_b21\\extensions\\asqa_auto\\report\\v02\\deliverables\\B21_Report_ASQA_v02.pdf": "da4ac87f4d8ac39f7f7ac524439b72eea5e32241f21a5646cb07c13a28eefd61",
+    "route_b21\\extensions\\asqa_auto\\presentation\\v02\\deliverables\\B21_Presentation_ASQA_v02.pptx": "22180fdc4efec69bc34e96c1968736ad154da65b3303134bca4242a89f7e2a4f",
+    "route_b21\\extensions\\asqa_auto\\results\\summary.json": "9cb67c1642e6b1da06e4a730d7e312376193df7ed2e30908705f5c2d128f9c5d"
+  }
+}

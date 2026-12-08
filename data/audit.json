@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-10-20T14:24:13.152863+00:00",
+  "all_eligible_questions": 640,
+  "clusters": 635,
+  "unseen_clusters_after_excluding_b1": 265,
+  "counts": {
+    "dev": 20,
+    "calibration": 100,
+    "test": 100
+  },
+  "prior_unique_task_count": 370,
+  "new_test_overlap_prior": 0,
+  "corpus_documents": 9202,
+  "complete_reference_passages_removed": [],
+  "all_retrieval_no_hit": 0,
+  "sources": {
+    "asqa": "8de0c824824372243b73b10314727dac1a02d9ecc729c34c752c30f8a3c1e58a",
+    "b1_tasks": "d8eede8b0fea820db85277f23474d8dbfb3b3628c0dd1ee0c846b845659ee3e2",
+    "b1_corpus": "5776a74a64207fc85c8bca27e1802bb367c82cb96f24497cfb11bae5586ba55d"
+  },
+  "files_sha256": {
+    "corpus.jsonl": "5776a74a64207fc85c8bca27e1802bb367c82cb96f24497cfb11bae5586ba55d",
+    "retrieval.jsonl": "8abc914e9c3630b83a045d625beca90930ce9234221a51733cf7b7fdae598cee",
+    "tasks.jsonl": "5893737533f36ecca7c111c24e41f0131431160f49c3c3362884edf00969e58d"
+  },
+  "test_selection": "Entire B1/B2-related clusters excluded; hash order independent of model/detector scores",
+  "implementation_sha256": {
+    "common.py": "c941da039e29ad703be6fc1fd73e21a882654d83c8f2a8b0dec2972def3f7ca3",
+    "review_tools.py": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "prepare.py": "f22e8c8cd9d49dd1c6eecd18099266791cd848e6028e9967d62ebfc0c9ab85ef",
+    "config.json": "510b1574f8e9c29b96aa3fc33013a4d08fae06a0eb858aa2ed65d13f09969196",
+    "../route_b/core.py": "5716e813e052a04163169acc4473625f175607dd0fe478a762c72becd4206204",
+    "../harness_demo/retriever.py": "bc766088caff22b81524d2dbb22a44f03d56206c95deeecc8c303015d10ba0b9"
+  }
+}

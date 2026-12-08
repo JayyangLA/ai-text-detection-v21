@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-11-15T05:07:53.354973+00:00",
+  "comparison": "R minus M; positive FNR difference means R is missed more often",
+  "bootstrap": "2000 shared question-block draws, fixed cutoffs, mean of two seeds; marginal exploratory intervals",
+  "original_files_unchanged": true,
+  "comparisons": [
+    {
+      "detector": "desklib",
+      "view": "primary",
+      "rule": "fixed_official_direction_human_calibrated",
+      "conditions": {
+        "D": {
+          "auroc": 0.98065,
+          "tpr": 0.935,
+          "fnr": 0.06499999999999995,
+          "fpr": 0.08
+        },
+        "R": {
+          "auroc": 0.92,
+          "tpr": 0.76,
+          "fnr": 0.24,
+          "fpr": 0.08
+        },
+        "M": {
+          "auroc": 0.9636,
+          "tpr": 0.885,
+          "fnr": 0.11499999999999999,
+          "fpr": 0.08
+        }
+      },
+      "R_minus_M_fnr": {
+        "estimate": 0.125,
+        "ci95": [
+          0.05,
+          0.205
+        ],
+        "ci99_2857_bonferroni_7_contrasts": [
+          0.02,
+          0.235
+        ]
+      },
+      "R_minus_M_auroc": {
+        "estimate": -0.04359999999999997,
+        "ci95": [
+          -0.0766,
+          -0.01268999999999999
+        ]
+      }
+    },
+    {
+      "detector": "superannotate",
+      "view": "primary",
+      "rule": "fixed_official_direction_human_calibrated",
+      "conditions": {
+        "D": {
+          "auroc": 0.9694499999999999,
+          "tpr": 0.915,
+          "fnr": 0.08499999999999996,
+          "fpr": 0.07
+        },
+        "R": {
+          "auroc": 0.9229,
+          "tpr": 0.72,
+          "fnr": 0.28,
+          "fpr": 0.07
+        },
+        "M": {
+          "auroc": 0.9513499999999999,
+          "tpr": 0.875,
+          "fnr": 0.125,
+          "fpr": 0.07
+        }
+      },
+      "R_minus_M_fnr": {
+        "estimate": 0.15500000000000003,
+        "ci95": [
+          0.06000000000000005,
+          0.245
+        ],
+        "ci99_2857_bonferroni_7_contrasts": [
+          0.03499999999999992,
+          0.2886071428571428
+        ]
+      },
+      "R_minus_M_auroc": {
+        "estimate": -0.028449999999999864,
+        "ci95": [
+          -0.06275124999999997,
+          0.007454999999999956
+        ],
+        "ci99_2857_bonferroni_7_contrasts": [
+          -0.07381517857142865,
+          0.02082910714285707
+        ]
+      }
+    }
+  ]
+}

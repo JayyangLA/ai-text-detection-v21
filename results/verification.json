@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": 34729,
+  "created_utc": "2026-10-21T02:54:10.621582+00:00",
+  "final_test_texts": 900,
+  "scored_texts": 1100,
+  "stage_requests": 1320,
+  "method": "independent rank AUROC, calibration order statistic, stage/prompt/input/hash reconstruction",
+  "hashes": {
+    "config.json": "510b1574f8e9c29b96aa3fc33013a4d08fae06a0eb858aa2ed65d13f09969196",
+    "results/final_results.jsonl": "1973c43b849d83f872cbe3beaf1d837f941d46d5a58e3c679e8ff260ccf0d542",
+    "results/metrics.json": "ddefd13229c182ce71816c32429d24da551ec1c7432673293d99c3f7e6f9da1b",
+    "results/scores.jsonl": "21eacbd32a84dce18761eb51703690eb03c80d327e1cf9d515a19809f2713f02"
+  }
+}

@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+const require=createRequire('C:/Users/gjy/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/__runtime__.cjs');
+const {FileBlob,PresentationFile}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
+const deck=await PresentationFile.importPptx(await FileBlob.load('F:/Codex_workspace/nlp_pre/route_b21/output/ppt/v01/deliverables/B2_1_Presentation.pptx'));
+const rows=deck.slides.items.map((s,i)=>({slide:i+1,id:s.id,shapes:s.shapes.items.map(v=>({id:v.id,text:v.text.toString(),position:v.position})),tables:s.tables.items.map(t=>({id:t.id,rows:t.rows,columns:t.columns})),charts:s.charts.items.map(c=>({id:c.id}))}));
+await fs.writeFile('F:/Codex_workspace/nlp_pre/route_b21/extensions/asqa_auto/cache/deck_structure.json',JSON.stringify(rows,null,2));
+console.log(rows.map(r=>({slide:r.slide,shapes:r.shapes.map(s=>({id:s.id,text:s.text})),tables:r.tables.map(t=>t.id)})));

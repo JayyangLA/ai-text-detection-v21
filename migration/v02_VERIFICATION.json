@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "single_top_level_directory": "B21",
+  "entry_point": "B21/run.py verify",
+  "checks": {
+    "offline_verify": {
+      "returncode": 0,
+      "network_prohibited": true
+    },
+    "prepare": {
+      "returncode": 0,
+      "seconds": 6.81,
+      "byte_identical_data": true
+    },
+    "statistics": {
+      "returncode": 0,
+      "seconds": 16.47,
+      "all_16_comparisons_and_final_jsonl_identical": true
+    },
+    "rag_review": {
+      "returncode": 0,
+      "seconds": 4.34
+    },
+    "extra_detectors": {
+      "returncode": 0,
+      "network_prohibited": true
+    },
+    "missed_detection_compare": {
+      "returncode": 0,
+      "network_prohibited": true
+    }
+  },
+  "unit_tests": 15,
+  "independent_checks": 34729,
+  "offline_replayed_answers": 880,
+  "asqa_answers": 800,
+  "asqa_subquestions": 2936,
+  "network_prohibited_during_runtime_checks": true,
+  "new_generation_calls": 0,
+  "new_model_inference": 0,
+  "original_project_files_match_v01": 1461,
+  "known_preexisting_difference": "prepare.py whitespace-only historical version; current original file matches the separately archived post-generation source",
+  "scientific_files_preserved": 1343,
+  "notes": "Original manifests are unchanged. Relocated runnable code and archived original source are hashed separately. Models/paid generation were not executed."
+}

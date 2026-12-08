@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-10-19T13:41:25.224057+00:00", "model": "qwen3.6-plus-2026-04-02", "usage": {"prompt_tokens": 115, "completion_tokens": 124, "total_tokens": 239, "completion_tokens_details": {"text_tokens": 124}, "prompt_tokens_details": {"text_tokens": 115}}, "cost_estimate_rmb": 0.001718}
