@@ -2,9 +2,7 @@
 
 | 内容 | 入口 |
 | --- | --- |
-| 项目说明、运行命令和复现实验说明 | [README](README.md) |
-| 统一实验入口 | [run.py](run.py) |
-| ASQA 实验输入及检索快照 | [data](data/) |
-| 900 条正式结果与五检测器字段说明 | [结果](results/submission_final_results.jsonl) · [字段说明](FINAL_RESULTS_SCHEMA.md) |
-| ASQA 自动评价、检测器扩展及检索/审阅配对分析 | [extensions](extensions/) |
-| 课程提交包 v03 核验与路径映射 | [核验记录](VERIFICATION.json) · [路径映射](migration/file_map.csv) |
+| 实验设计、五检测器主表和主要结论 | [README](README.md) |
+| ASQA 实验输入和检索快照 | [data](data/) |
+| 核心代码 | [生成](experiment.py) · [审阅](review_tools.py) · [基线检测](detectors.py) · [检测扩展](extensions/detector_expansion/source/) |
+| 五检测器的共同输入与配对结果 | [汇总](results/unified_results.json) · [900 条正式结果](results/submission_final_results.jsonl) · [字段说明](FINAL_RESULTS_SCHEMA.md) |

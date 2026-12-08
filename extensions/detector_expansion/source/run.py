@@ -11,8 +11,6 @@ from datetime import datetime, timezone
 import numpy as np
 
 BASE=EXT.parents[1]
-sys.path.insert(0,str(BASE))
-from portability import validate_archived_inputs
 RESULT=EXT/'results'
 VIEWS=['native_full','primary','matched']
 CONDS=['D','R','M','RM']

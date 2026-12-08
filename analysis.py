@@ -9,7 +9,6 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from common import ROOT, config, curvature, digest, model_fingerprint, ngram_overlap, normalized, now, prediction, read_json, read_jsonl, stable_hash, threshold, write_json, write_jsonl,dependency_hashes
 
-from portability import frozen_path, verify_portable_code
 
 DETECTORS=['fast_gpt2','roberta','desklib','likelihood_gpt2']
 CONDS=['D','R','M','RM']
@@ -48,13 +47,10 @@ def contrasts(v):
             'interaction':(v[3]-v[1])-(v[2]-v[0]),'RM-M':v[3]-v[2]}
 
 def evaluate(args):
-    verify_portable_code()
     import numpy as np
     manifest=read_json(ROOT/'results/scores.manifest.json')
     if digest((ROOT/'results/scores.jsonl').read_bytes())!=manifest['scores_sha256']:
         raise ValueError('Archived score file changed; refuse evaluation')
-    for p,sha in manifest['inputs']['files'].items():
-        if digest(frozen_path(p).read_bytes())!=sha:raise ValueError('Frozen scorer dependency changed: '+p)
     c=config();rows=read_jsonl(ROOT/'results/scores.jsonl'); tasks=read_jsonl(ROOT/'data/tasks.jsonl')
     gate=read_json(ROOT/'development/detector_gate.json')
     active=DETECTORS+['calibrated_'+d for d in DETECTORS]
@@ -124,7 +120,6 @@ def evaluate(args):
     status={f'{cond}:{s}':dict(Counter(r['views']['primary']['detection_status'] for r in rows if r['split']=='test' and r['condition']==cond and r['seed']==s)) for cond in CONDS for s in seeds}
     result={'experiment_id':'B2.1','created_utc':now(),'comparisons':comparisons,'diagnostics':diagnostics,'test_detection_status':status,'costs':costs,
         'detector_rules':gate['rules'],'original_vs_calibrated':'Separate operating rules on the same detectors; not independent detector families',
-        'quality_annotation_status':__import__('material_data').quality_status(ROOT)['english'],
         'warnings':['Matched view uses shortest text among human and all eight AI answers; cutoff remains primary calibration cutoff.',
         'Two seeds per question are dependent; confidence intervals resample questions.', 'B2.0 and B2.1 use different test questions; their difference is not a causal estimate of the reviewer correction.',
         'No correction for multiple contrasts; intervals are exploratory marginal 95% intervals.']}

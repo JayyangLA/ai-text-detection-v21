@@ -48,10 +48,19 @@ def main():
     if existing.exists():
         manifest=json.loads(existing.read_text(encoding='utf8'))
         for name, model in manifest['models'].items():
-            for fn,h in model['sha256'].items():
-                assert sha(MODELS/name/fn)==h,('Pinned file changed',fn)
-        for fn,entry in manifest['upstream'].items():assert sha(EXT/'source/upstream'/fn)==entry['sha256']
-        print('Reusing verified pinned model manifest',flush=True)
+            base_url = f"https://huggingface.co/{model['repo']}/resolve/{model['revision']}"
+            for filename, checksum in model['sha256'].items():
+                download(f"{base_url}/{filename}", MODELS / name / filename, expected_sha=checksum)
+        base_revision = manifest['base_config_revision']
+        download(
+            f"https://huggingface.co/FacebookAI/roberta-large/resolve/{base_revision}/config.json",
+            MODELS / 'roberta_large_config.json',
+            expected_sha=manifest['base_config_sha256'],
+        )
+        for filename in ('roberta_classifier.py', 'bce_smoothed_loss.py', 'preprocessing.py'):
+            entry = manifest['upstream'][filename]
+            download(entry['url'], EXT / 'source/upstream' / filename, expected_sha=entry['sha256'])
+        print('Pinned model files ready', flush=True)
         return
     metadata = {}
     jobs = []
@@ -77,9 +86,7 @@ def main():
     upstream_files={
       'roberta_classifier.py':'https://raw.githubusercontent.com/superannotateai/generated_text_detector/v1.1.0/generated_text_detector/utils/model/roberta_classifier.py',
       'bce_smoothed_loss.py':'https://raw.githubusercontent.com/superannotateai/generated_text_detector/v1.1.0/generated_text_detector/utils/model/bce_smoothed_loss.py',
-      'preprocessing.py':'https://raw.githubusercontent.com/superannotateai/generated_text_detector/v1.1.0/generated_text_detector/utils/preprocessing.py',
-      'text_detector.py':'https://raw.githubusercontent.com/superannotateai/generated_text_detector/v1.1.0/generated_text_detector/utils/text_detector.py',
-      'radar_app.py':'https://huggingface.co/spaces/TrustSafeAI/RADAR-AI-Text-Detector/raw/main/app.py'}
+      'preprocessing.py':'https://raw.githubusercontent.com/superannotateai/generated_text_detector/v1.1.0/generated_text_detector/utils/preprocessing.py'}
     jobs += [(u,upstream/fn,None,None) for fn,u in upstream_files.items()]
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(lambda args:download(*args),jobs))

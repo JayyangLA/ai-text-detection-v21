@@ -4,3 +4,9 @@ __pycache__/
 .env
 .env.*
 build/verification/
+/build/
+/runs/
+/extensions/detector_expansion/cache/
+*.safetensors
+*.bin
+*.partial

@@ -1,45 +1,58 @@
-# AI Text Detection v21 · ASQA 检索与审阅对照
+# AI Text Detection v21 · 检索、审阅与文本检测
 
-AI Text Detection v21 原名 Route B21（B2.1）。项目基于 ASQA，比较直接写作、检索、审阅及其组合，用五个检测器评估生成文本。仓库以课程提交包 v03 为基础，从仓库根目录运行命令。 [工作区导航](WORKSPACE_PATHS.md)
+**同一个问题换一种生成流程，检测器会漏掉更多 AI 答案吗？** 在 ASQA 上，Desklib 和 SuperAnnotate 对检索后生成的答案，比对审阅后改写的答案分别多漏检 **12.5** 和 **15.5 个百分点**。这两个检测器在审阅流程中加入检索后也漏检更多。先检索再加审阅时，两者的额外漏检增量区间均包含零。
 
-## 提交
+## 实验设计
 
-- 源码、必要共用依赖、数据和真实结果均收录于本仓库。
-- Final Results：[submission_final_results.jsonl](results/submission_final_results.jsonl)，900行（800份AI最终回答＋100份人类参考）；只需模型输出时使用 [submission_ai_test_outputs.jsonl](results/submission_ai_test_outputs.jsonl)，800行。回答原文与身份字段保持不变，检测结果已整合为五个检测器。
-- 包内提交文件为 `results/submission_final_results.jsonl` 与 `results/submission_ai_test_outputs.jsonl`。原始冻结结果仍保存在 `results/final_results.jsonl` 和 `results/test_generations.jsonl`，用于历史复核。`final_text` 是完整回答；`detector_observed_text` 是检测器实际输入；`sample_id` 对齐其他逐样本文件。
+**怎样比较检索和审阅各自的影响？** 固定 ASQA 的 100 道测试题和生成器 Qwen3.6 Plus，每题用 seed 1729 和 2718 运行四种流程，共 800 份 AI 答案。每种流程使用同一组 100 份测试人类答案作为参照。
 
-## 目录
+| 流程 | Writer 与 Reviewer 如何配合 |
+| --- | --- |
+| **D 直接写作** | Writer 根据问题起草，初稿作为最终答案。 |
+| **R 检索后写作** | BM25 取前三段证据，Writer 根据问题和证据起草。 |
+| **M 审阅后改写** | Reviewer 审阅 D 的同题同 seed 初稿，Writer 根据通过结构检查的反馈改写一轮。 |
+| **RM 检索后审阅** | Reviewer 审阅 R 的同题同 seed 初稿，Writer 结合相同检索证据改写一轮。 |
 
-`dependencies/shared/` 保存共用计算函数和BM25；`dependencies/data/` 保存原始ASQA、旧题索引和筛选所需检索池；`dependencies/models/gpt2/` 保存小型tokenizer；`dependencies/previous_run/` 仅保存历史预算核对输入；`dependencies/original_source/` 保存冻结源码原件，以核验原manifest。顶层没有其他路线目录。
+## 分析方法
 
-`data/` 是B21的220题、9202段语料和检索快照；`results/`、`runs/`、`development/` 保留原始数据与结果，未修改任何测量值或历史manifest。`extensions/` 包含对相同答案的ASQA自动评价、RADAR/SuperAnnotate检测和R/M配对分析。其他新生成试跑不在本包中。
+**怎么衡量检测变弱？** AUROC 衡量检测分数区分人类与 AI 答案的能力，FNR 衡量固定阈值下 AI 答案的漏检率，FPR 衡量测试人类答案的误报率。主结果使用每份答案开头至多 128 个 GPT-2 token。每个检测器用另 100 份独立人类答案校准阈值，目标校准 FPR 为 5%，随后四组共用该阈值。
 
-## 离线运行
+Fast-GPT2、RoBERTa 沿用开发集冻结的反向评分规则。Desklib、RADAR 和 SuperAnnotate 沿用官方分数方向。RADAR 和 SuperAnnotate 是在同一批归档答案上的后续检测扩展。主结果取两个 seed 的指标平均值，配对差值按 100 个题块做 2,000 次 bootstrap，区间为逐项 95% 区间。
 
-先按 `requirements.txt` 准备Python环境；实际环境版本见 `environment.json`。在仓库根目录运行（也支持传入run.py的绝对路径，当前目录可以任意）：
+## 五检测器主结果
 
-```powershell
-python run.py verify
-```
+每个流程列为 **AUROC / FNR**。测试 FPR 单列，因同一检测器对四组使用相同的人类参照和阈值。
 
-该命令核验重定位后的源码哈希，执行15项单元测试、原独立检测统计核验、880份回答的阶段缓存重放、ASQA对齐与算术及新增检测器原文对齐检查。缓存重放明确禁止HTTP；不调用生成服务、不加载检测/QA模型。新核验记录写入 `build/verification/`，历史结果保持原样。
+| 检测器 | D | R | M | RM | 测试 FPR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desklib | 0.9807 / 6.5% | 0.9200 / 24.0% | 0.9636 / 11.5% | 0.8986 / 30.0% | 8.0% |
+| SuperAnnotate | 0.9694 / 8.5% | 0.9229 / 28.0% | 0.9513 / 12.5% | 0.8996 / 33.0% | 7.0% |
+| Fast-GPT2 | 0.6342 / 87.0% | 0.7305 / 73.5% | 0.7419 / 72.0% | 0.7907 / 60.5% | 6.0% |
+| RoBERTa | 0.7871 / 59.0% | 0.8135 / 51.0% | 0.8445 / 45.0% | 0.8398 / 47.5% | 8.0% |
+| RADAR | 0.4349 / 98.5% | 0.3891 / 98.0% | 0.4126 / 98.5% | 0.3862 / 97.5% | 4.0% |
 
-从已有分数重算检测统计（会更新本解压副本的metrics与final_results，请在另一个解压副本操作）：
+## 主要结论
 
-```powershell
-python run.py analyze
-```
+B21 最终演示第 11–17 页关注 Desklib 和 SuperAnnotate。下表按演示的三个直接比较列出漏检率变化，单位为百分点，方括号内为按题配对的 95% 区间。
 
-重建输入：`python run.py prepare`；它会更新本解压副本data。生成及模型恢复分别由 `run.py generate --help`、`run.py restore-models --help` 查看参数。新生成、真实检测推理与QA推理需要API配置或额外模型权重，未在本次迁移中执行。原冻结缓存与新路径源码拥有不同签名，完整新实验需在新副本运行，不应强行混合新旧manifest。
+| 对比 | Desklib ΔFNR | SuperAnnotate ΔFNR |
+| --- | ---: | ---: |
+| R − M | +12.5 [+5.0, +20.5] | +15.5 [+6.0, +24.5] |
+| RM − M | +18.5 [+10.5, +26.0] | +20.5 [+12.0, +29.0] |
+| RM − R | +6.0 [−0.5, +13.0] | +5.0 [−1.0, +11.0] |
 
-## 来源与修改
+- **单独检索的漏检增幅大于单独审阅。** 相对 D，R 使两者的 FNR 增加 17.5 和 19.5 个百分点，M 增加 5.0 和 4.0 个百分点。直接比较 R 与 M，两者的 FNR 差值区间也都高于零。
+- **审阅流程加入检索后，漏检进一步增加。** 从 M 到 RM，两者的 FNR 变化区间均高于零，AUROC 分别下降 6.50 和 5.17 个百分点。从 R 到 RM 时，两者的额外 FNR 变化区间均包含零。
+- **变化方向取决于检测器和评分规则。** 在开发集冻结的反向规则下，Fast-GPT2 和 RoBERTa 的 R、M 两组 AUROC 点估计都高于 D，FNR 点估计都低于 D。RADAR 的官方方向在四组 AUROC 都低于 0.5，校准后漏检率仍为 97.5%–98.5%。
 
-本包只改提交副本的路径和核验适配。`migration/file_map.csv` 记录原路径、包内路径与原SHA256；`migration/path_changes.patch` 展示路径修改。活动源码哈希与冻结源码哈希分别校验，未重写原实验manifest来掩盖源码变化。旧完整工作区的报告/PPT构建及核验脚本保存在original_source中，课程包不附幻灯片资产，不作为运行入口。
+主表及配对数值取自 B21 五检测器综合报告 v04 的统一结果归档。 [汇总结果](results/unified_results.json) · [900 条正式结果](results/submission_final_results.jsonl) · [结果字段](FINAL_RESULTS_SCHEMA.md)
 
-历史说明在 `docs/historical/`；其中旧路径、人工评分计划和材料入口按原文保留，以本README为当前操作说明。使用自动评价的决定见ASQA `PROTOCOL_ADDENDUM.md`；未进行人工评价。原数据来源、版本、许可证头与下载出处在data/audit.json及各扩展source/assets.json、protocol.json和源码快照中保留。权重和大下载缓存未附。
+## 核心实现
 
-## 五检测器结果整合
+| 环节 | 入口 |
+| --- | --- |
+| ASQA 题目筛选、BM25 检索、四流程生成和结构化审阅 | [prepare.py](prepare.py) · [experiment.py](experiment.py) · [review_tools.py](review_tools.py) |
+| Fast-GPT2、RoBERTa、Desklib 评分和统计 | [detectors.py](detectors.py) · [analysis.py](analysis.py) |
+| RADAR 和 SuperAnnotate 权重准备、评分 | [prepare.py](extensions/detector_expansion/source/prepare.py) · [run.py](extensions/detector_expansion/source/run.py) |
 
-每条提交记录的 `detectors` 恰含 Fast-GPT2、RoBERTa、Desklib、RADAR、SuperAnnotate。主结果均使用primary视图；分数方向、阈值和预测规则均显式保存。开发集定向版本在对应检测器的development_oriented字段中，GPT-2 likelihood单列auxiliary_scores，不作为第六个检测器。matched视图保留五者，native_full只保留实际运行过该视图的RADAR/SA两者。详见 [FINAL_RESULTS_SCHEMA.md](FINAL_RESULTS_SCHEMA.md)。
-
-`python run.py export-results` 从归档分数重新合并提交JSONL；`python run.py verify` 还会核对合并文件的逐样本元数据、原文/输入哈希、原始分数、阈值、方向和预测，禁止缺失或重复ID。没有重新运行推理。
+在仓库根目录安装 [Python 依赖](requirements.txt)。已有分数可用 `python analysis.py evaluate` 汇总原三检测器指标，该命令会更新本地统计结果。原三检测器按 [模型恢复脚本](restore_models.py) 准备权重。检测扩展使用 CUDA，并通过 `python -m nltk.downloader punkt_tab` 准备 SuperAnnotate 分句资源。生成需要设置 `DASHSCOPE_API_KEY`。 [目录导航](WORKSPACE_PATHS.md)

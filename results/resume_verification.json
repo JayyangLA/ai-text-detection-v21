@@ -1,8 +1,0 @@
-{
-  "status": "passed",
-  "created_utc": "2026-10-21T02:42:42.316908+00:00",
-  "exact_final_rows_replayed": 880,
-  "api_transport_calls": 0,
-  "api_ledger_unchanged": true,
-  "method": "All actual dev/test workflows replayed from stage cache with HTTP transport forbidden"
-}
