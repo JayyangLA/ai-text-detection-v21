@@ -1,4 +1,4 @@
-# B21 五检测器提交 JSONL（v03）
+# v21 五检测器提交 JSONL（v03）
 
 [submission_final_results.jsonl](results/submission_final_results.jsonl) 包含900条正式测试记录（800 AI＋100 human），其中 `label=1` 的800条为 AI 答案。UTF-8，一行一个JSON对象。`sample_id` 唯一，`task_id`/`condition`/`seed` 对齐实验身份，`final_text` 是完整回答，`text_sha256` 校验原文。每条记录保留v02原身份、题目、回答和生成元数据。
 

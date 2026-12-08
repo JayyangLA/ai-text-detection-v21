@@ -1,10 +1,10 @@
 # AI Text Detection v21 · 检索、审阅与文本检测
 
-**同一个问题换一种生成流程，检测器会漏掉更多 AI 答案吗？** 在 ASQA 上，Desklib 和 SuperAnnotate 对检索后生成的答案，比对审阅后改写的答案分别多漏检 **12.5** 和 **15.5 个百分点**。这两个检测器在审阅流程中加入检索后也漏检更多。先检索再加审阅时，两者的额外漏检增量区间均包含零。
+在 ASQA 上，Desklib 和 SuperAnnotate 对检索后生成的答案，比对审阅后改写的答案分别多漏检 **12.5** 和 **15.5 个百分点**。这两个检测器在审阅流程中加入检索后也漏检更多。先检索再加审阅时，两者的额外漏检增量区间均包含零。
 
 ## 实验设计
 
-**怎样比较检索和审阅各自的影响？** 固定 ASQA 的 100 道测试题和生成器 Qwen3.6 Plus，每题用 seed 1729 和 2718 运行四种流程，共 800 份 AI 答案。每种流程使用同一组 100 份测试人类答案作为参照。
+固定 ASQA 的 100 道测试题和生成器 Qwen3.6 Plus，每题用 seed 1729 和 2718 运行四种流程，共 800 份 AI 答案。每种流程使用同一组 100 份测试人类答案作为参照。
 
 | 流程 | Writer 与 Reviewer 如何配合 |
 | --- | --- |
@@ -15,7 +15,7 @@
 
 ## 分析方法
 
-**怎么衡量检测变弱？** AUROC 衡量检测分数区分人类与 AI 答案的能力，FNR 衡量固定阈值下 AI 答案的漏检率，FPR 衡量测试人类答案的误报率。主结果使用每份答案开头至多 128 个 GPT-2 token。每个检测器用另 100 份独立人类答案校准阈值，目标校准 FPR 为 5%，随后四组共用该阈值。
+AUROC 衡量检测分数区分人类与 AI 答案的能力，FNR 衡量固定阈值下 AI 答案的漏检率，FPR 衡量测试人类答案的误报率。主结果使用每份答案开头至多 128 个 GPT-2 token。每个检测器用另 100 份独立人类答案校准阈值，目标校准 FPR 为 5%，随后四组共用该阈值。
 
 Fast-GPT2、RoBERTa 沿用开发集冻结的反向评分规则。Desklib、RADAR 和 SuperAnnotate 沿用官方分数方向。RADAR 和 SuperAnnotate 是在同一批归档答案上的后续检测扩展。主结果取两个 seed 的指标平均值，配对差值按 100 个题块做 2,000 次 bootstrap，区间为逐项 95% 区间。
 
@@ -33,7 +33,7 @@ Fast-GPT2、RoBERTa 沿用开发集冻结的反向评分规则。Desklib、RADAR
 
 ## 主要结论
 
-B21 最终演示第 11–17 页关注 Desklib 和 SuperAnnotate。下表按演示的三个直接比较列出漏检率变化，单位为百分点，方括号内为按题配对的 95% 区间。
+v21 最终演示第 11–17 页关注 Desklib 和 SuperAnnotate。下表按演示的三个直接比较列出漏检率变化，单位为百分点，方括号内为按题配对的 95% 区间。
 
 | 对比 | Desklib ΔFNR | SuperAnnotate ΔFNR |
 | --- | ---: | ---: |
@@ -45,7 +45,7 @@ B21 最终演示第 11–17 页关注 Desklib 和 SuperAnnotate。下表按演�
 - **审阅流程加入检索后，漏检进一步增加。** 从 M 到 RM，两者的 FNR 变化区间均高于零，AUROC 分别下降 6.50 和 5.17 个百分点。从 R 到 RM 时，两者的额外 FNR 变化区间均包含零。
 - **变化方向取决于检测器和评分规则。** 在开发集冻结的反向规则下，Fast-GPT2 和 RoBERTa 的 R、M 两组 AUROC 点估计都高于 D，FNR 点估计都低于 D。RADAR 的官方方向在四组 AUROC 都低于 0.5，校准后漏检率仍为 97.5%–98.5%。
 
-主表及配对数值取自 B21 五检测器综合报告 v04 的统一结果归档。 [汇总结果](results/unified_results.json) · [900 条正式结果](results/submission_final_results.jsonl) · [结果字段](FINAL_RESULTS_SCHEMA.md)
+主表及配对数值取自 v21 五检测器综合报告 v04 的统一结果归档。 [汇总结果](results/unified_results.json) · [900 条正式结果](results/submission_final_results.jsonl) · [结果字段](FINAL_RESULTS_SCHEMA.md)
 
 ## 核心实现
 
