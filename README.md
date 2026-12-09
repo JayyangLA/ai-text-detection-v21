@@ -45,6 +45,31 @@ v21 最终演示第 11–17 页关注 Desklib 和 SuperAnnotate。下表按演�
 - **审阅流程加入检索后，漏检进一步增加。** 从 M 到 RM，两者的 FNR 变化区间均高于零，AUROC 分别下降 6.50 和 5.17 个百分点。从 R 到 RM 时，两者的额外 FNR 变化区间均包含零。
 - **变化方向取决于检测器和评分规则。** 在开发集冻结的反向规则下，Fast-GPT2 和 RoBERTa 的 R、M 两组 AUROC 点估计都高于 D，FNR 点估计都低于 D。RADAR 的官方方向在四组 AUROC 都低于 0.5，校准后漏检率仍为 97.5%–98.5%。
 
+### 最终演示结果图
+
+以下图表来自最终版 PPT 第 11–15 页。主讲图展示 Desklib 和 SuperAnnotate，五个检测器的结果见上方主表。
+
+#### 单独检索与单独审阅（R − M）
+
+![检索相对审阅的漏检率增量，Desklib 为 12.5 个百分点，SuperAnnotate 为 15.5 个百分点](docs/results/r-vs-m.png)
+
+#### 审阅流程加入检索（M → RM）
+
+![加入检索后，两检测器的漏检率增量分别为 18.5 和 20.5 个百分点，95% 配对区间均高于零](docs/results/m-to-rm.png)
+
+#### 检索流程加入审阅（R → RM）
+
+![加入审阅后，两检测器的漏检率增量分别为 6.0 和 5.0 个百分点，95% 配对区间均包含零](docs/results/r-to-rm.png)
+
+<details>
+<summary>展开查看直接写作基线的两个对照（D → R、D → M）</summary>
+
+![加入检索后，Desklib 和 SuperAnnotate 的 AUROC、FNR 变化](docs/results/d-to-r.png)
+
+![加入审阅后，Desklib 和 SuperAnnotate 的 AUROC、FNR 变化](docs/results/d-to-m.png)
+
+</details>
+
 主表及配对数值取自 v21 五检测器综合报告 v04 的统一结果归档。 [汇总结果](results/unified_results.json) · [900 条正式结果](results/submission_final_results.jsonl) · [结果字段](FINAL_RESULTS_SCHEMA.md)
 
 ## 核心实现
